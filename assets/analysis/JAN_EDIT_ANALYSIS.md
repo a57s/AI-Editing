@@ -122,7 +122,7 @@ Die dichte Frame-Analyse zeigt, was den „editierten" Eindruck von Jans Edit au
 3. **Keine Mini-Montagen**: v4 wechselt meist 1 Clip pro Beat; Jan baut Themen-Serien (Felgen, Innenraum, Front/Heck) mit progressiver Farbe/Bewegung.
 4. **Zu viel Text**: Captions auf vielen Shots lassen es wie eine Produktpräsentation/Tutorial wirken; Jan nutzt fast nur Logos.
 5. **3D-Logo zu einfach**: v4s Drop-Logo ist ein kurzer Text-Slam; Jan hat ein metallisches, animiertes 3D-Logo (~1,6 s) schon im Build-up und ein großes Final-Logo.
-6. **Musik**: Phonk ist laut aktueller Online-Recherche (`TRENDS_RESEARCH.md`) nicht mehr in den TikTok-Charts; v4 nutzte einen Phonk-Track.
+6. **Musik**: Phonk ist laut aktueller Online-Recherche (`assets/analysis/TRENDS_RESEARCH.md`) nicht mehr in den TikTok-Charts; v4 nutzte einen Phonk-Track.
 7. **Grading/Finish**: Jan hat stärkeren Kontrast, tiefere blaue Schatten, mehr Bloom/Glow/Lens-Flares und Licht-Leaks; v4 wirkt flacher.
 
 ## 10. Identifizierter Track & v5

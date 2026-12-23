@@ -13,7 +13,7 @@ The goal is a high-retention TikTok edit that can compete with top-tier edits su
 - **Default video format:** TikTok, vertical 9:16 (1080x1920), unless the user asks for something else
 - **Output folder:** `~\OUTPUT`
 - **Assets folder:** `~\assets` (contains samples, clips, models, logos and sounds — look through it first)
-- **Music:** Use a real, currently trending sound or song that fits the edit. Check current TikTok trends online before every edit; do **not** default to phonk (see **Music & Sound Design** and `TRENDS_RESEARCH.md`).
+- **Music:** Use a real, currently trending sound or song that fits the edit. Check current TikTok trends online before every edit; do **not** default to phonk (see **Music & Sound Design** and `assets/analysis/TRENDS_RESEARCH.md`).
 
 ## Video Tasks
 
@@ -28,14 +28,14 @@ Do not fall back to ad-hoc ffmpeg or custom HTML solutions unless `open-edit` is
 - Before delivering, watch/check the edit against the reference. If it does not feel like a real edit (weak music, boring/static clips, wrong pacing, missing drop moment), fix it before delivering instead of shipping an excuse.
 - Weak shots get cut. One weak clip can ruin the whole edit; quality beats quantity.
 - **No raw-footage look:** every clip must be visibly edited — speed ramp/retime, punch-in/zoom, camera movement, motion blur, grade and/or an effect. Playing source clips "as shot" with plain cuts and a caption is not enough.
-- **Layered polish:** an edit needs several overlapping effect layers across its runtime (see `JAN_EDIT_ANALYSIS.md` §9): speed ramps, recurring brand motifs (M-stripe wipes, light leaks, lens flares, photo-grid collage, glitch accents), mini-montages and animated 3D/logo moments — not one isolated effect.
+- **Layered polish:** an edit needs several overlapping effect layers across its runtime (see `assets/analysis/JAN_EDIT_ANALYSIS.md` §9): speed ramps, recurring brand motifs (M-stripe wipes, light leaks, lens flares, photo-grid collage, glitch accents), mini-montages and animated 3D/logo moments — not one isolated effect.
 - **No cheap gimmick VFX:** glass-break/shatter/crack animations, flying-shard bursts, wireframe tunnels and similar stock-style effects are banned (user decision 2026-12-23). Use clean beat-synced cuts, ribbons, light leaks, flares, zoom/glitch and real footage instead.
 
 ## Music & Sound Design
 
 Music is the backbone of the edit. The picture follows the music, not the other way around.
 
-- **Do not default to phonk.** Phonk is not currently trending (December 2026 trend check: `TRENDS_RESEARCH.md`). Only use phonk if the user explicitly asks for it or it is genuinely trending again in the target niche at edit time.
+- **Do not default to phonk.** Phonk is not currently trending (December 2026 trend check: `assets/analysis/TRENDS_RESEARCH.md`). Only use phonk if the user explicitly asks for it or it is genuinely trending again in the target niche at edit time.
 - **User preference (2026-12-23):** for this project the user prefers a **phonk-ish track like the reference** (`akkiemi — truth yandere^^ (speed Up)`) over generic chart trends. When the user asks for “phonk-mäßig wie bei Jan”, use that reference track/vibe; the trend check remains the default when the user gives no direction.
 - **Check current trends online before choosing audio for every new edit** (e.g. Tokchart trending songs/audios worldwide and by country, TikTok Creative Center, current TikTok/YouTube edits in the same niche; note date + source in the run's `SOURCES.md`). Trends change fast — verify again even if the last edit was days ago.
 - **Pick a currently trending / trend-adjacent sound that fits the edit:** a trending song, a trending remix/format (e.g. fast-cut "jedag jedug" remixes, slowed + reverb, sped-up, beat edits), or a trending original audio. Ignore holiday/Christmas songs unless the edit is seasonal or the user asks for them. Prefer tracks with a clear beat/build-up/drop that the picture can be cut to.
@@ -73,7 +73,7 @@ Use real video clips from the internet. Do not use stock images or photo slidesh
 
 ## Edit Structure & Pacing
 
-Use this as the default TikTok car-edit structure (reference: 30.7 s, 38 shots; dense-frame breakdown in `JAN_EDIT_ANALYSIS.md` §9):
+Use this as the default TikTok car-edit structure (reference: 30.7 s, 38 shots; dense-frame breakdown in `assets/analysis/JAN_EDIT_ANALYSIS.md` §9):
 
 - **0–1 s — Hook:** strongest image immediately; no slow black fade. Logo/title or first sound hit lands here. **Preferred opening (user preference):** the first clip shows the car **accelerating / driving** (wide or medium-wide moving shot, engine audible), not a static close-up.
 - **First ~1/3 — Intro/Build:** moving wide/medium driving shots plus a few detail/beauty shots, cuts about 1–1.5 s (or every 2–4 beats), but **not static**: every shot has a slow push, pan, light animation or speed ramp. Build anticipation while the track is filtered/quiet. **Do not stack mostly close-ups:** keep a clear balance — around half or more of the shots should be wide/medium driving or rolling shots of the car in motion; macro details are accents, not the base.
@@ -89,7 +89,7 @@ Use this as the default TikTok car-edit structure (reference: 30.7 s, 38 shots; 
 
 ## Effects
 
-An edit looks "edited" when the picture moves and a few well-placed effects land on the beat — **not** when every cut has a new effect on it. **Less is more: use a small, non-repetitive effect budget** (user feedback 2026-12-23: “die Effekte sind zu repetativ und zu viele”). Use the reference as inspiration (`JAN_EDIT_ANALYSIS.md` §9.2), **minus the banned gimmicks below**:
+An edit looks "edited" when the picture moves and a few well-placed effects land on the beat — **not** when every cut has a new effect on it. **Less is more: use a small, non-repetitive effect budget** (user feedback 2026-12-23: “die Effekte sind zu repetativ und zu viele”). Use the reference as inspiration (`assets/analysis/JAN_EDIT_ANALYSIS.md` §9.2), **minus the banned gimmicks below**:
 
 - **Effect budget (default — do not exceed without a clear reason):**
   - diagonal **M-stripe ribbon sweep across the screen: 1×** (e.g. at the drop hit). Never on repeat on every other cut; the logo’s own M-stripes are static branding, not a recurring screen wipe.
@@ -113,7 +113,7 @@ An edit looks "edited" when the picture moves and a few well-placed effects land
 
 ### Reference Video
 
-`~\assets\samples\TikTok-'Jan.lw'.mp4` is the quality and style benchmark. Analyze it before creating an edit — use `openedit shots` **and dense frames every 0.2 s** (e.g. `openedit frames ... --every 0.2 --sheet --cols 8 --width 210`), plus its audio structure (BPM, intro, riser, drop). Key facts from the reference analysis (full notes in `JAN_EDIT_ANALYSIS.md`, dense sheets in `runs/jan-deep/`):
+`~\assets\samples\TikTok-'Jan.lw'.mp4` is the quality and style benchmark. Analyze it before creating an edit — use `openedit shots` **and dense frames every 0.2 s** (e.g. `openedit frames ... --every 0.2 --sheet --cols 8 --width 210`), plus its audio structure (BPM, intro, riser, drop). Key facts from the reference analysis (full notes in `assets/analysis/JAN_EDIT_ANALYSIS.md`, dense sheets in `runs/jan-deep/`):
 
 - 30.7 s, 38 shots, ~87–88 BPM half-time / ~172–176 BPM double-time feel phonk track. **Track identified via Shazam: `akkiemi — truth yandere^^ (speed Up)`** (89 s; the reference uses its 0–30.7 s section; detected beat grid in `runs/m5-edit-v6/music/beatgrid.json`: 172.27 BPM double-time, full drop at ~11.00 s, pre-drop pickup from ~10.33 s). **The track is the reference's music choice — do not copy the genre by default. Copy the craft: build-up → riser → drop → fast cuts → final logo.**
 - **User preference (2026-12-23):** copy the pacing, beat-locked cutting, layers and minimal text — but **leave out the reference’s glass-shatter bursts / wireframe-tunnel / camera-rushing 3D cutaway**. Those read as cheap gimmicks to the user; use clean beat-synced cuts, ribbons, leaks, flares, collage, glitch and a gentle 3D car sweep instead.
@@ -188,9 +188,9 @@ The approach that worked and was approved — start from this, then adapt to the
 
 ## Workflow
 
-1. **Inspect assets:** look through `~\assets\samples`, `clips`, `models`, `logos`, `sounds`, and `song+music samples`.
-2. **Analyze the reference deeply:** `openedit shots` + dense frames every 0.2 s as contact sheets + audio structure (BPM, intro, riser, drop). Note not just cuts but every effect layer, motif and text element (`JAN_EDIT_ANALYSIS.md` §9). Mark which reference gimmicks are banned by user preference (glass shatter, wireframe tunnel, camera-rushing 3D).
-3. **Research trends online and pick the music:** check current TikTok charts/trends (e.g. Tokchart worldwide + target country, TikTok Creative Center, recent edits in the niche), note date/source in `TRENDS_RESEARCH.md` / run `SOURCES.md`. Do **not** default to phonk. If the user did not name a track, propose 2–3 currently trending/trend-adjacent options (links/date, why they fit) via the question tool. Then detect the **exact beat grid** (librosa/onset), save it (`music/beatgrid.json`), and analyze intro/riser/drop/energy curve and per-beat onset strength.
+1. **Inspect assets:** look through `assets/analysis/` (`JAN_EDIT_ANALYSIS.md`, `TRENDS_RESEARCH.md`), `~\assets\samples`, `clips`, `models`, `logos`, `sounds`, and `song+music samples`.
+2. **Analyze the reference deeply:** `openedit shots` + dense frames every 0.2 s as contact sheets + audio structure (BPM, intro, riser, drop). Note not just cuts but every effect layer, motif and text element (`assets/analysis/JAN_EDIT_ANALYSIS.md` §9). Mark which reference gimmicks are banned by user preference (glass shatter, wireframe tunnel, camera-rushing 3D).
+3. **Research trends online and pick the music:** check current TikTok charts/trends (e.g. Tokchart worldwide + target country, TikTok Creative Center, recent edits in the niche), note date/source in `assets/analysis/TRENDS_RESEARCH.md` / run `SOURCES.md`. Do **not** default to phonk. If the user did not name a track, propose 2–3 currently trending/trend-adjacent options (links/date, why they fit) via the question tool. Then detect the **exact beat grid** (librosa/onset), save it (`music/beatgrid.json`), and analyze intro/riser/drop/energy curve and per-beat onset strength.
 4. **Source footage:** download cinematic, licensed clips at the **highest available resolution**; log source/author/license in `assets/clips/README.md`; reframe/prep to 9:16 (lanczos upscale + light denoise/sharpen for cropped 16:9 sources; **do not over-grade compressed footage** — heavy desaturation/contrast exposes compression artifacts); assemble the footage track (e.g. `apply-edl`). Prefer footage with real camera motion and strong lighting. Check all shot midpoints for people/hands and replace bad ranges. **Check the first clip at 100 % zoom:** if the hook is soft/blocky/low-res, use a sharper source or preprocess/replace it before building.
 5. **Write the plan** (see “Plan Before Rendering”), self-review it, then build the edit on the beat grid with open-edit: **cut on every detected beat after the drop** (every drop beat gets a shot cut; the only exception is an integrated-model stretch where the main clip continues and the model pulses on every beat), wide/medium driving shots as the base (hook accelerating, gas launch on the drop), per-shot retime/zoom/shake, subtle beat-synced pulse, **a small non-repetitive effect budget**, free-floating pre-drop 3D logo (no clipping), **exploded 3D model integrated over a continuing driving clip** (not its own clip), end card **without credits**, subject audio (engine start/rev/launch or voice lines) that **continues under the whole relevant shot without cutting off while the car is still driving**, SFX and sound design; target **30 fps** 1080x1920.
 6. **Render, mux audio, review:** use the accelerated render settings below (installed Chrome + `--capture jpeg` for opaque final renders, 30 fps). Run `openedit review`; fix findings. Then make dense contact sheets of your own edit (every 0.2 s) and compare with the reference: does **every drop beat** have a cut/strong event? Any people/hands? Does the first clip show the car accelerating and is its resolution sharp? Does the engine/voice audio continue naturally while the car is still driving? Too many close-ups? Are effects sparse and non-repetitive (stripe sweep once, not on repeat)? Does the exploded 3D model sit over a continuing driving clip? Is the logo unclipped? Any credits/banned gimmicks? If any answer is no, fix before delivering.
@@ -251,7 +251,7 @@ npx openedit render runs/<key>/index.html --out runs/<key>/out.mp4 \
 ## Project Cleanup (temp files)
 
 - Safe to delete after a finished edit: `runs/<key>/qa/`, `*.render/`, `footage.mp4.ranges/`, `runs/<key>/out.mp4` + `.text.json` (duplicates of `OUTPUT/`), ProRes intermediates `*.mov`, render caches, `runs/.media` cache, old `footage-src/` intermediates (keep the source clips in `assets/clips/`), unused research downloads.
-- Keep for future edits: `OUTPUT/` finals, `assets/` (clips, audio, models, logos, sounds, samples, song+music samples, READMEs), the latest 1–2 runs in full (`index.html`, `footage.mp4`, `footage-src`, `music`, `audio`, `assets`, `fonts`, `edl.json`, `timeline.json`, `PLAN.md`, `SOURCES.md`), the source track (`runs/jan-song/akkiemi.wav`), reference analysis (`runs/jan-deep/`, `JAN_EDIT_ANALYSIS.md`), reusable 3D prebuilds in `assets/models/`, and `AGENTS.md` / `TRENDS_RESEARCH.md`.
+- Keep for future edits: `OUTPUT/` finals, `assets/` (clips, audio, models, logos, sounds, samples, song+music samples, READMEs), the latest 1–2 runs in full (`index.html`, `footage.mp4`, `footage-src`, `music`, `audio`, `assets`, `fonts`, `edl.json`, `timeline.json`, `PLAN.md`, `SOURCES.md`), the source track (`runs/jan-song/akkiemi.wav`), reference analysis (`runs/jan-deep/`, `assets/analysis/JAN_EDIT_ANALYSIS.md`), reusable 3D prebuilds in `assets/models/`, and `AGENTS.md` / `assets/analysis/TRENDS_RESEARCH.md`.
 - Old run folders can be trimmed to `index.html` + `SOURCES.md` once their final is in `OUTPUT/`.
 
 ## Required Footer (mandatory)
