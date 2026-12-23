@@ -156,4 +156,5 @@ This repository contains **rules, analysis, skills and workflow only** - no thir
 **NyveX** - [github.com/a57s](https://github.com/a57s)
 
 All tools and capabilities that enable this AI to create edits and short-form videos are powered by https://github.com/a57s/AI-Editing
+
 Author: [NyveX](https://github.com/a57s)
