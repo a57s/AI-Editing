@@ -1,134 +1,136 @@
-# Analyse: Referenz-Edit `assets/samples/TikTok-'Jan.lw'.mp4`
+# Analysis: Reference Edit `assets/samples/TikTok-'Jan.lw'.mp4`
 
-Stand: 2026-12-22 · Analyse mit `openedit shots`, `frames`, Storyboards, Spektrogramm und Audio-Analyse (BPM/Energie).
+Updated: 2026-12-23 · Analysis with `openedit shots`, `frames`, storyboards, spectrogram and audio analysis (BPM/energy).
 
-## 1. Überblick
+## 1. Overview
 
-| Merkmal | Wert |
+| Property | Value |
 | --- | --- |
-| Datei | `assets/samples/TikTok-'Jan.lw'.mp4` |
-| Auflösung / fps | 1024×576, 30 fps (16:9, komprimierte Sample-Datei) |
-| Länge | 30,73 s |
-| Shots | 38 (Schnitt ca. alle 0,3–1,3 s, je nach Abschnitt) |
-| Auto | BMW M5 G90, dunkelgrau/schwarz, rote Innenausstattung, ein durchgehendes Fahrzeug |
-| Look | Dunkel, kühl (Blau/Schwarz), hoher Kontrast, rote Akzente (Rückleuchten, M-Buttons, Interieur), viel Detail-Makro |
-| Text | Sehr wenig Text: nur Marken-/Modelllogos (M5, BMW M5), keine Statistiken |
-| Audio | Echter, fertig produzierter Phonk-Track + Soundeffekte |
+| File | `assets/samples/TikTok-'Jan.lw'.mp4` |
+| Resolution / fps | 1024×576, 30 fps (16:9 compressed sample) |
+| Length | 30.73 s |
+| Shots | 38 (cuts every ~0.3–1.3 s depending on section) |
+| Car | BMW M5 G90, dark grey/black, red interior, one consistent vehicle |
+| Look | Dark, cool (blue/black), high contrast, red accents (taillights, M buttons, interior), lots of macro detail |
+| Text | Very little text: only brand/model logos (M5, BMW M5), no statistics |
+| Audio | Real, fully produced phonk track + sound effects |
 
-## 2. Aufbau / Timeline
+## 2. Structure / Timeline
 
-| Zeit | Abschnitt | Bildinhalt | Schnittrhythmus |
+| Time | Section | Picture | Cut rhythm |
 | --- | --- | --- | --- |
-| 0,0–1,6 s | Intro Hook | Dunkles Frontbild, BMW-Nieren leuchten auf, Kamera fährt rein, Nebel/Dämmerung | 1 Shot (1,6 s) |
-| 1,6–2,8 s | Intro | Makro: BMW-Roundel + leuchtende Niere auf dunkelblauer Motorhaube | 1,2 s |
-| 2,8–4,07 s | Intro | Makro: Heckdiffusor + Endrohre auf nassem Boden, Low Angle | 1,27 s |
-| 4,07–5,33 s | Intro | Innenraum: Lenkrad mit roten M-Buttons, Curved Display, Ambientebeleuchtung | 1,27 s |
-| 5,33–6,6 s | Intro | Makro: Rückleuchten + „M5“-Badge, roter Lichtreflex/Lens Flare | 1,27 s |
-| 6,6–9,13 s | Intro | Außen Front 3/4 in der Stadt bei Dämmerung, langsamer Push | 2,53 s |
-| 9,13–10,43 s | Intro / Build | Digitales Cockpit: blau-rotes M-Display, Zeiger/Cam | 1,3 s |
-| **~10,4–10,7 s** | **Drop-Übergang** | **3D-„M5“-Logo mit M-Streifen fadet auf dunkler Straße ein; Musik-Riser endet, Drop setzt ein** | **Schnitt auf den Drop** |
-| 10,43–11,67 s | Drop | Straßen-/Frontshot, dann **Glass-Shatter-Transition** (Splitter fliegen), Drone-Verfolgung auf Bergstraße | 0,43–0,8 s |
-| 11,67–14,5 s | Drop | Seitliche Fahraufnahmen, Bergstraße, M5 auf Straße, Details | 0,33–1,27 s |
-| 14,5–17,37 s | Drop | Rote M-Streifen-Grafik-Wipes, Karosserie-Detail, roter Licht-Leak, 3D-M-Streifen/Logo, **3D-Engine-Cutaway** (explodierte Technik-Ansicht mit rotem Motorblock, Turbolader, Inneres), Rad/Bremse | 0,37–0,8 s |
-| 17,37–20,5 s | Drop | Bergstraße-Verfolgung, Felgen-/Radmakro, Heck 3/4, Glitch-/Scanlines, M-Streifen-Ribbon, Straßenreflexionen | 0,37–0,87 s |
-| 20,5–22,4 s | Breath / Hero | Längerer ruhigerer Außen-Shot (Front 3/4) | 1,9 s |
-| 22,4–29,37 s | Drop 2 | Felgen-/Bremsenmakro mit roter Beleuchtung, Heck 3/4, unscharfe Straße/Wischer, M-Streifen über Bergstraße, Front mit Scheinwerfern | 0,37–1,03 s |
-| 29,37–30,73 s | Endcard | Schwarzes Bild, 3D-„M5“-Logo mit M-Streifen, Fade | 1,37 s |
+| 0.0–1.6 s | Intro hook | Dark front shot, BMW kidney grille lights up sequentially, camera pushes in, fog/dusk | 1 shot (1.6 s) |
+| 1.6–2.8 s | Intro | Macro: BMW roundel + illuminated kidney grille on dark blue hood | 1.2 s |
+| 2.8–4.07 s | Intro | Macro: rear diffuser + exhaust tips on wet ground, low angle | 1.27 s |
+| 4.07–5.33 s | Intro | Interior: steering wheel with red M buttons, curved display, ambient light | 1.27 s |
+| 5.33–6.6 s | Intro | Macro: taillights + "M5" badge, red light reflection / lens flare | 1.27 s |
+| 6.6–9.13 s | Intro | Exterior front 3/4 in the city at dusk, slow push | 2.53 s |
+| 9.13–10.43 s | Intro / build | Digital cockpit: blue/red M display, needle/cam | 1.3 s |
+| **~10.4–10.7 s** | **Drop transition** | **3D "M5" logo with M stripes fades in on a dark road; music riser ends, drop hits** | **Cut to the drop** |
+| 10.43–11.67 s | Drop | Road/front shot, then **glass-shatter transition** (shards fly), drone chase on mountain road | 0.43–0.8 s |
+| 11.67–14.5 s | Drop | Side driving shots, mountain road, M5 on the road, details | 0.33–1.27 s |
+| 14.5–17.37 s | Drop | Red M-stripe graphic wipes, body detail, red light leak, 3D M-stripes/logo, **3D engine cutaway** (exploded technical view with red engine block, turbo, internals), wheel/brake | 0.37–0.8 s |
+| 17.37–20.5 s | Drop | Mountain-road tracking, wheel/rim macro, rear 3/4, glitch/scanlines, M-stripe ribbon, road reflections | 0.37–0.87 s |
+| 20.5–22.4 s | Breath / hero | Longer, calmer exterior shot (front 3/4) | 1.9 s |
+| 22.4–29.37 s | Drop 2 | Wheel/brake macro with red lighting, rear 3/4, blurred road/wipers, M-stripes over mountain road, front with headlights | 0.37–1.03 s |
+| 29.37–30.73 s | End card | Black frame, 3D "M5" logo with M stripes, fade | 1.37 s |
 
-## 3. Schnitt-Statistik
+## 3. Cut Statistics
 
-- **38 Shots** in 30,74 s.
-- **Intro (Shots 1–7, 0–10,43 s):** 7 Shots, Ø **1,49 s**; die ersten 5 Schnitte liegen fast exakt auf einem ~1,25-s-Raster (1,2–1,27 s), ein längerer Außen-Shot (2,53 s) und ein 1,3-s-Cockpit-Shot.
-- **Ab Drop (Shots 8–38, 10,43–30,73 s):** 31 Shots in 20,3 s, Ø **0,65 s**, Median **0,60 s**, Minimum **0,33 s**, Maximum 1,9 s (Breath-Shot). **22 von 31 Shots sind kürzer als 0,7 s** – d. h. im Drop ca. 1,5–3 Schnitte pro Sekunde.
-- Der Schnittrhythmus folgt damit klar der Musik: **langsamer, filmischer Aufbau → schneller Drop**.
+- **38 shots** in 30.74 s.
+- **Intro (shots 1–7, 0–10.43 s):** 7 shots, avg **1.49 s**; the first 5 cuts sit almost exactly on a ~1.25 s grid (1.2–1.27 s), one longer exterior shot (2.53 s) and a 1.3 s cockpit shot.
+- **From the drop (shots 8–38, 10.43–30.73 s):** 31 shots in 20.3 s, avg **0.65 s**, median **0.60 s**, min **0.33 s**, max 1.9 s (breath shot). **22 of 31 shots are shorter than 0.7 s** — about 1.5–3 cuts per second in the drop.
+- The cut rhythm clearly follows the music: **slow cinematic build → fast drop**.
 
-## 4. Visuelle Sprache / Footage
+## 4. Visual Language / Footage
 
-- **Ein einheitliches Auto & ein Look:** immer derselbe dunkle M5 G90 mit roter Innenausstattung; durchgehend kühle, dunkle Farbgebung mit roten Highlights. Dadurch wirkt es wie ein offizieller BMW-Werbespot, nicht wie zusammengewürfelte Clips.
-- **Hochwertige, filmische Aufnahmen:** Studio-/Dämmerungslicht, Nebel, nasse Straße, kontrollierte Lichtsetzung, Reflektionen; Außenaufnahmen an Bergstraße/Küste mit Drone und Kamerawagen; keine statischen „Parkplatz-Walkarounds“ bei Tageslicht.
-- **Detail-Makros als Wiedererkennung:** Niere mit Lichtsignatur, BMW-Roundel, Endrohre/Diffusor, M5-Badge/Rückleuchte, Felgen/Bremssattel, Lenkrad mit roten M-Buttons, Curved Display/Cockpit, Motorraum.
-- **Bewegung in fast jedem Shot:** Push-ins, Macro-Pans, Fahrten, Mitzieh-Schwenks, Drone-Flug, Speed-Ramps, Motionschärfe; kaum stehende Totalen.
-- **Farb-/Licht-Grading:** Schatten tief und kühl (Blau/Teal), Highlights kontrolliert, rote Akzente (Rücklicht, Interieur, M-Grafiken) als Kontrastfarbe; hoher Kontrast, leichte Bloom-/Glow-Note.
+- **One consistent car & look:** the same dark M5 G90 with red interior throughout; cool, dark palette with red highlights. It feels like an official BMW commercial, not a pile of random clips.
+- **High-end cinematic footage:** studio/dusk light, fog, wet road, controlled lighting, reflections; exterior shots on mountain/coastal roads with drone and camera car; no static daylight "parking-lot walkarounds".
+- **Detail macros as recognition anchors:** kidney grille light signature, BMW roundel, exhaust tips/diffuser, M5 badge/taillight, wheels/brake calipers, steering wheel with red M buttons, curved display/cockpit, engine bay.
+- **Motion in almost every shot:** push-ins, macro pans, driving, tracking pans, drone flight, speed ramps, motion blur; almost no static wide shots.
+- **Colour/light grade:** deep cool shadows (blue/teal), controlled highlights, red accents (taillight, interior, M graphics) as contrast colour; high contrast, slight bloom/glow.
 
-## 5. Effekte / 3D / Text
+## 5. Effects / 3D / Text
 
-- **3D-„M5“-Logo mit M-Streifen** beim Drop-Einstieg (~10,5 s) und auf der Endcard.
-- **Glass-Shatter-Transition** (~11 s): Splitter brechen aus der Windschutzscheibe/Straße ins Bild.
-- **M-Streifen-Grafiken**: rote/hellblaue/dunkelblaue Streifen als Slide-/Wipe-Elemente, 3D-Ribbons über der Straße.
-- **3D-Engine-Cutaway** (~15–16 s): technische Explosionsdarstellung mit rotem Motorblock/Turbo.
-- **Glitch/Scanlines**, Licht-Leaks, Lens Flares, Motion Blur, Wischer-Übergänge, Speed-Ramps.
-- **Text:** fast nur Logos/Modellname („M5“, „BMW M5“, „M“). Keine Statistiken, keine langen Captions, keine Infografiken.
-- **Endcard:** schwarzer Hintergrund + großes M5-Logo, ruhiger Abschluss.
+- **3D "M5" logo with M stripes** at drop entry (~10.5 s) and on the end card.
+- **Glass-shatter transition** (~11 s): shards break out of the windshield/road into the frame.
+- **M-stripe graphics:** red/light-blue/dark-blue stripes as slide/wipe elements, 3D ribbons over the road.
+- **3D engine cutaway** (~15–16 s): technical exploded view with red engine block/turbo.
+- **Glitch/scanlines**, light leaks, lens flares, motion blur, wiper transitions, speed ramps.
+- **Text:** mostly only logos/model name ("M5", "BMW M5", "M"). No statistics, no long captions, no infographics.
+- **End card:** black background + large M5 logo, calm finish.
 
-## 6. Musik & Sound
+## 6. Music & Sound
 
-- **Art:** fertig produzierter, lauter, druckvoller **Phonk-Track** (kein Synth-Platzhalter). Im Spektrogramm deutlich: **gefilterter/tiefpassartiger Intro-Teil** in den ersten ~9,5 s (Höhen fehlen), dann **Riser/Sweep ~9,5–10,7 s**, danach **Drop ab ~10,7 s** mit vollem Spektrum und starkem Bass/808.
-- **Tempo:** Autocorrelation ~**87–88 BPM** (Half-Time) bzw. **~175–176 BPM** (Double-Time-Feel); typisch Phonk.
-- **Energie:** nahezu konstante, stark komprimierte Lautheit (im Sample ca. −18,8 dB Mittelwert, −7,9 dB Peak; TikTok-komprimiert); ab Drop deutlich mehr Hoch-/Mittenenergie und Druck.
-- **Zusammenspiel:** Genau auf den Drop (~10,4–10,7 s) kommen 3D-Logo, Glass-Shatter und die schnellen Schnitte (0,33–0,65 s). Der langsame Intro-Teil (Ø 1,49 s pro Shot) matcht den gefilterten Intro der Musik. Der kurze Breath-Shot (20,5–22,4 s) passt zum Durchatmen im Track.
-- **Sounddesign:** zusätzlich zu Musik liegen Transition-Sounds/Impacts (Glass Shatter, Whooshes, Impacts) auf den Schnitten/Effekten. `assets/sounds/` enthält 100 fertige UI-/Glitch-/Impact-/Drop-/Glass-Sounds, die als SFX-Layer genutzt werden können.
-- **Warum es zum Edit passt:** Die Musik gibt Struktur (Intro → Riser → Drop → Ende), ist druckvoll und „edit-typisch“; der Bildschnitt folgt ihrer Energie statt umgekehrt.
+- **Type:** fully produced, loud, punchy **phonk track** (not a synth placeholder). Clear in the spectrogram: **filtered/low-passed intro** for the first ~9.5 s (no highs), then **riser/sweep ~9.5–10.7 s**, then **drop at ~10.7 s** with full spectrum and strong bass/808.
+- **Tempo:** autocorrelation ~**87–88 BPM** (half-time) / **~175–176 BPM** (double-time feel); typical phonk.
+- **Energy:** nearly constant, heavily compressed loudness (sample ~−18.8 dB mean, −7.9 dB peak; TikTok-compressed); from the drop noticeably more high/mid energy and pressure.
+- **Interaction:** exactly on the drop (~10.4–10.7 s) come the 3D logo, glass shatter and the fast cuts (0.33–0.65 s). The slow intro (avg 1.49 s per shot) matches the filtered intro of the music. The short breath shot (20.5–22.4 s) matches a breather in the track.
+- **Sound design:** in addition to the music there are transition sounds/impacts (glass shatter, whooshes, impacts) on cuts/effects. `assets/sounds/` contains 100 ready UI/glitch/impact/drop/glass sounds that can be used as SFX layers.
+- **Why it fits the edit:** the music provides structure (intro → riser → drop → ending), has punch and is "edit-typical"; the picture follows its energy rather than the other way around.
 
-## 7. Warum v3 nicht an Jan herankam
+## 7. Why v3 Did Not Reach Jan's Level
 
-1. **Musik:** v3 nutzte einen selbst synthetisierten Platzhalter-Beat. Der klang nach Demo/Game-Loop, nicht nach einem echten, populären Phonk-Song; Struktur (Drop/Breakdown) war generisch, nicht auf einen echten Track abgestimmt.
-2. **Footage:** v3 hatte Tageslicht-Walkaround-Aufnahmen auf Felsen, einen kurzen Waldstraßen-Clip und ein paar Dämmerungs-Clips – verschiedene Looks, teils statisch/amateurhaft, wenig filmische Lichtsetzung, keine Drone-/Drift-/Studio-/Nacht-Makros wie bei Jan. Das Auto war nicht durchgehend optisch identisch.
-3. **Struktur/Timing:** v3 schnitt fast durchgehend alle 0,43 s (jede Beat) – kein langsamer filmischer Aufbau, kein spürbarer Drop-Moment, kein Breath-Shot; die Musik wurde nicht zur Struktur gemacht.
-4. **Effekte/3D:** Nur Glitch-Balken, Flashes und ein kurzer 3D-Turntable. Jan hat 3D-Logos, Glass-Shatter, M-Streifen-Wipes, Licht-Leaks und einen 3D-Engine-Cutaway.
-5. **Text:** Zu viele generische Captions/Specs; Jan ist minimalistischer (Logos + Modellname), dadurch wirkt es hochwertiger.
+1. **Music:** v3 used a self-synthesized placeholder beat. It sounded like a demo/game loop, not a real, popular phonk song; the structure (drop/breakdown) was generic, not aligned to a real track.
+2. **Footage:** v3 had daylight walkaround shots on rocks, a short forest-road clip and a few dusk clips — different looks, partly static/amateur, little cinematic lighting, no drone/studio/night macros like Jan. The car was not visually identical throughout.
+3. **Structure/timing:** v3 cut roughly every 0.43 s (every beat) — no slow cinematic build-up, no noticeable drop moment, no breath shot; the music was not used as the structure.
+4. **Effects/3D:** only glitch bars, flashes and a short 3D turntable. Jan has 3D logos, glass shatter, M-stripe wipes, light leaks and a 3D engine cutaway.
+5. **Text:** too many generic captions/specs; Jan is more minimal (logos + model name), which makes it feel more premium.
 
-## 8. Abgeleitete Regeln für die AGENTS.md
+## 8. Derived Rules for `AGENTS.md`
 
-- Musik ist Pflicht: **echter, populärer Phonk-/Edit-Track**, kein Synth-Platzhalter; Track vorher auf BPM, Intro, Riser, Drop analysieren und den Schnitt daran ausrichten.
-- Footage: **filmische, hochwertige, lizenzierte Video-Clips** mit konsistentem Auto/Look; bevorzugt dunkel/filmisch (Studio, Dämmerung, Nacht, nasse Straße, Bergstraße/Drone, Rolling Shots, Drift) plus Detail-Makros; **keine statischen Tageslicht-Walkarounds**.
-- Aufbau: Hook in den ersten ~1 s, Intro/Build ca. erstes Drittel mit längeren Shots (~1–1,5 s), Drop mit schnellen Shots (~0,3–0,7 s, 2–3 Schnitte/s), ggf. kurzer Breath-Shot, Endcard mit Logo (~1–1,5 s).
-- VFX: 3D-Logos, Glass-Shatter/Partikel, M-Streifen-Wipes, Licht-Leaks, Glitch, Speed-Ramps, 3D-Modell-Fade, 3D-Cutaway – gezielt auf Drop/Beats.
-- Text minimal: Marke/Modell + kurze Captions, keine Statistiken, keine dekorativen Motion-Graphics.
-- Sounddesign: SFX-Layer aus `assets/sounds` (Glitch, Impact, Whoosh, Glass) auf Schnitte/Effekte.
-- Qualitätscheck vor Abgabe: Mit Referenz vergleichen; wenn es nicht wie ein echtes TikTok-Edit wirkt → nachbessern statt abliefern.
+- Music is mandatory: a **real, popular phonk/edit track**, no synth placeholder; analyse BPM, intro, riser and drop before editing and align the cut to it.
+- Footage: **cinematic, high-quality, licensed video clips** with a consistent car/look; prefer dark/cinematic (studio, dusk, night, wet road, mountain road/drone, rolling shots, drift) plus detail macros; **no static daylight walkarounds**.
+- Structure: hook in the first ~1 s, intro/build roughly the first third with longer shots (~1–1.5 s), drop with fast shots (~0.3–0.7 s, 2–3 cuts/s), optional short breath shot, end card with logo (~1–1.5 s).
+- VFX: 3D logos, glass shatter/particles, M-stripe wipes, light leaks, glitch, speed ramps, 3D model fade, 3D cutaway — purposeful on drops/beats.
+- Minimal text: brand/model + short captions, no statistics, no decorative motion graphics.
+- Sound design: SFX layers from `assets/sounds` (glitch, impact, whoosh, glass) on cuts/effects.
+- Quality check before delivery: compare with the reference; if it does not feel like a real TikTok edit → improve instead of delivering.
 
-## 9. Dense-Frame-Analyse (alle 0,2 s, 5 Sheets in `runs/jan-deep/`)
+## 9. Dense-Frame Analysis (every 0.2 s, 5 sheets in `runs/jan-deep/`)
 
-Die dichte Frame-Analyse zeigt, was den „editierten" Eindruck von Jans Edit ausmacht — und warum v4 dagegen roh wirkt:
+The dense-frame analysis shows what creates the "edited" feel of Jan's edit — and why v4 looked raw in comparison:
 
-### 9.1 Intro 0–10,0 s: langsamer Aufbau, aber jeder Shot ist bewegt/animiert
-- 0,0–0,2 s schwarz → 0,2–1,6 s Front dunkel; die Nieren-Leuchten gehen **sequenziell** an, Kamera pusht langsam rein.
-- 1,8–2,6 s Makro BMW-Roundel (Push/Pan), 2,8–3,4 s Diffusor/Endrohre, 3,6–4,4 s Lenkrad mit roten M-Buttons, 4,6–6,4 s Rückleuchte + M5-Badge (jeweils mit langsamer, stetiger Kamerabewegung).
-- 6,6–7,4 s Front 3/4 in der Stadt, 7,6–8,2 s digitales Cockpit mit Dreh-/Zoom-Bewegung.
-- **8,4–10,0 s: großes, animiertes 3D-„M5"-Logo mit M-Streifen** (metallic, rotiert/glänzt, ~1,6 s) auf dunkler Straße — das Logo kommt also **vor** dem Drop als Build-up.
-- **~10,0 s: Glass-Shatter-Explosion** als Übergang in den Drop (~10,2 s).
+### 9.1 Intro 0–10.0 s: slow build-up, but every shot is moving/animated
+- 0.0–0.2 s black → 0.2–1.6 s dark front; the kidney lights turn on **sequentially**, camera pushes in slowly.
+- 1.8–2.6 s macro BMW roundel (push/pan), 2.8–3.4 s diffuser/exhaust tips, 3.6–4.4 s steering wheel with red M buttons, 4.6–6.4 s taillight + M5 badge (each with slow, steady camera movement).
+- 6.6–7.4 s front 3/4 in the city, 7.6–8.2 s digital cockpit with rotation/zoom movement.
+- **8.4–10.0 s: large animated 3D "M5" logo with M stripes** (metallic, rotating/glinting, ~1.6 s) on a dark road — so the logo comes **before** the drop as a build-up.
+- **~10.0 s: glass-shatter explosion** as transition into the drop (~10.2 s).
 
-### 9.2 Drop 10,2–29,5 s: kein einziger roher Clip
-- **Speed-Ramps & Motion-Blur**: Fahraufnahmen sind beschleunigt/verzögert, mit starkem Motion-Blur und Whip-Pans; selbst Details (Felgen, Nieren, Scheinwerfer) haben Push/Zoom/Shake.
-- **Wiederkehrende Marken-Motive** (mehrfach im Edit):
-  - **Diagonale M-Streifen-Ribbons/Wipes** (hellblau/dunkelblau/rot) über fahrende Autos, Räder, Interieur, Landschaft (ca. 12,9 s, 17,1 s, 18,3 s, 23,9 s, 28,3 s).
-  - **Rote/orange Licht-Leak-Vollflächen-Frames** als Blitz-Übergänge (ca. 14,7–14,9 s, 28,7–28,9 s; zusätzlich rote Lichtkante am Rahmen bei 19,3–19,5 s).
-  - **Glass-Shatter-Bursts** mehrfach (ca. 10,0 s, 18,7 s, 25,7 s) mit Splittern über dem Auto.
-  - **Radiales Wireframe-/Spinnennetz-Tunnel-Overlay** (ca. 18,5 s, 25,5 s) als Übergang.
-  - **Rote Lens-Flare-Linie** quer über Rückleuchten (ca. 25,7 s) und farbige Glows/Lens-Flares an Felgen/Scheinwerfern.
-  - **Foto-Grid/Collage-Frame** (ca. 26,3 s): drei Auto-Bilder gleichzeitig als Grid.
-  - **Glitch-/RGB-Split-/Zoom-Blur-Frames** an schnellen Schnitten (z. B. 11,0 s, 12,4 s, 26,4 s).
-- **3D-Engine-/Hybrid-Cutaway** (ca. 15,7–17,1 s): explodierte 3D-Ansicht mit rotem Motorblock, cyanfarbenen Hybrid-Komponenten, Rädern und transparenter Karosserie; das Auto fährt damit auf der Bergstraße. Mehrere Schnitte/Ansichten (Seite, Draufsicht, Fahrt).
-- **Mini-Montagen statt Einzelclips**: z. B. rollende Felgen/Bremsen mit progressiv zunehmendem Rot-Glow (~20,5–22,5 s, mehrere Schnitte auf dasselbe Motiv), Innenraum-Serie (rote Sitze → blaue Ambientebeleuchtung), Front-/Heck-Serie.
-- **Struktur**: Intro mit Licht-/Detail-Makros → animiertes 3D-Logo → Glass-Shatter → schnelle Fahrt-/Detail-Montage mit Effekten → 3D-Cutaway → Felgen-Montage → Innenraum/Collage → Rückleuchten → rotes Licht-Leak → Front → finales 3D-Logo.
+### 9.2 Drop 10.2–29.5 s: not a single raw clip
+- **Speed ramps & motion blur:** driving shots are sped up/slowed down, with strong motion blur and whip pans; even details (wheels, kidney grille, headlights) have push/zoom/shake.
+- **Recurring brand motifs** (multiple times in the edit):
+  - **Diagonal M-stripe ribbons/wipes** (light blue/dark blue/red) over driving cars, wheels, interior, landscape (~12.9 s, 17.1 s, 18.3 s, 23.9 s, 28.3 s).
+  - **Red/orange light-leak full-frame flashes** as flash transitions (~14.7–14.9 s, 28.7–28.9 s; plus a red light edge on the frame at 19.3–19.5 s).
+  - **Glass-shatter bursts** multiple times (~10.0 s, 18.7 s, 25.7 s) with shards over the car.
+  - **Radial wireframe/cobweb tunnel overlay** (~18.5 s, 25.5 s) as transition.
+  - **Red lens-flare line** across taillights (~25.7 s) and coloured glows/lens flares on wheels/headlights.
+  - **Photo-grid/collage frame** (~26.3 s): three car images at once as a grid.
+  - **Glitch/RGB-split/zoom-blur frames** on fast cuts (e.g. 11.0 s, 12.4 s, 26.4 s).
+- **3D engine/hybrid cutaway** (~15.7–17.1 s): exploded 3D view with red engine block, cyan hybrid components, wheels and transparent body; the car drives on the mountain road with it. Multiple cuts/angles (side, top, driving).
+- **Mini-montages instead of single clips:** e.g. rolling wheels/brakes with progressively increasing red glow (~20.5–22.5 s, several cuts on the same motif), interior series (red seats → blue ambient light), front/rear series.
+- **Structure:** intro with light/detail macros → animated 3D logo → glass shatter → fast driving/detail montage with effects → 3D cutaway → wheel montage → interior/collage → taillights → red light leak → front → final 3D logo.
 
 ### 9.3 Text & Ending
-- **Fast kein Text**: nur Marken-/Modell-Logos und das finale 3D-„M5"-Logo mit M-Streifen (ca. 29,9–30,5 s, langsam einblendend/stehend); **keine** Produkt-Captions wie „M CARBON BRAKES" oder „M COCKPIT".
-- Ruhiger, dunkler Endcard-Moment mit Logo, danach Fade zu Schwarz.
+- **Almost no text:** only brand/model logos and the final 3D "M5" logo with M stripes (~29.9–30.5 s, slowly fading in/holding); **no** product captions like "M CARBON BRAKES" or "M COCKPIT".
+- Calm, dark end-card moment with logo, then fade to black.
 
-### 9.4 Warum v4 roh/uneditiert wirkte
-1. **Rohe Clips**: v4 zeigt Official-Film-Shots größtenteils „as shot" mit harten Schnitten; es fehlen Speed-Ramps, Whip-Pans, Motion-Blur, Punch-ins und Shake.
-2. **Zu wenig VFX-Schichten**: nur ein Glass-Shatter, wenige M-Stripe-Wipes, keine Licht-Leak-Vollflächen, kein Wireframe-Tunnel, keine Foto-Collage, kein 3D-Cutaway, kein animiertes 3D-Logo vor dem Drop.
-3. **Keine Mini-Montagen**: v4 wechselt meist 1 Clip pro Beat; Jan baut Themen-Serien (Felgen, Innenraum, Front/Heck) mit progressiver Farbe/Bewegung.
-4. **Zu viel Text**: Captions auf vielen Shots lassen es wie eine Produktpräsentation/Tutorial wirken; Jan nutzt fast nur Logos.
-5. **3D-Logo zu einfach**: v4s Drop-Logo ist ein kurzer Text-Slam; Jan hat ein metallisches, animiertes 3D-Logo (~1,6 s) schon im Build-up und ein großes Final-Logo.
-6. **Musik**: Phonk ist laut aktueller Online-Recherche (`assets/analysis/TRENDS_RESEARCH.md`) nicht mehr in den TikTok-Charts; v4 nutzte einen Phonk-Track.
-7. **Grading/Finish**: Jan hat stärkeren Kontrast, tiefere blaue Schatten, mehr Bloom/Glow/Lens-Flares und Licht-Leaks; v4 wirkt flacher.
+### 9.4 Why v4 Felt Raw/Unedited
+1. **Raw clips:** v4 shows official-film shots mostly "as shot" with hard cuts; speed ramps, whip pans, motion blur, punch-ins and shake are missing.
+2. **Too few VFX layers:** only one glass shatter, few M-stripe wipes, no full-frame light leaks, no wireframe tunnel, no photo collage, no 3D cutaway, no animated 3D logo before the drop.
+3. **No mini-montages:** v4 mostly switches one clip per beat; Jan builds thematic series (wheels, interior, front/rear) with progressive colour/motion.
+4. **Too much text:** captions on many shots make it feel like a product presentation/tutorial; Jan uses almost only logos.
+5. **3D logo too simple:** v4's drop logo is a short text slam; Jan has a metallic, animated 3D logo (~1.6 s) already in the build-up and a large final logo.
+6. **Music:** phonk is not in the current TikTok charts according to online research (`assets/analysis/TRENDS_RESEARCH.md`); v4 used a phonk track.
+7. **Grading/finish:** Jan has stronger contrast, deeper blue shadows, more bloom/glow/lens flares and light leaks; v4 looks flatter.
 
-## 10. Identifizierter Track & v5
+## 10. Identified Track & Later Versions
 
-- **Track im Referenzvideo:** `akkiemi — truth yandere^^ (speed Up)` (Single, 2025, Label 88 СЕВЕР). Per Shazam (`shazamio`, Key `853400735`) aus der Referenz-Audio identifiziert; voller Track (89 s) von YouTube (`eUHRMzjklMA`) geladen. Die Referenz nutzt den Track ab Sekunde 0 für ihre 30,7 s; Korrelation ~0,92 mit dem Track-Segment 0–30,7 s (darüber liegen Jan's SFX). Tempo ~87,6 BPM Half-Time / ~172–173 BPM Double-Time; gefilterter Build-up bis ~10,3 s, Drop-Hit ~10,4–10,5 s, volle Energie ab ~10,9–11,0 s. Analyse in `runs/jan-song/`.
-- **v5** (`OUTPUT/bmw-m5-edit-v5.mp4`) setzt die Dense-Frame-Regeln um: gleicher Track, 49 Shots (9 Intro, 39 Drop inkl. 6-teiliger Felgen-/Bremsen-Montage, 1 Endcard), 3D-„M5“-Logo vor dem Drop, Glass-Shatter, Wireframe-Tunnel, M-Streifen-Ribbons, rote/orange Licht-Leaks, Lens-Flares, X-Ray-3D-Auto (Res1n-Modell, transparentes Body-Material + roter Motor + cyan Räder/Bremsen), Foto-Grid-Collage, Glitch/RGB-Slices, Speed-Lines, Per-Shot-Push/Shake und 3D-Endcard. Kein einziges rohes „as-shot“-Standbild; Text nur Logo + 2-Zeilen-Credit.
-- **v6** (`OUTPUT/bmw-m5-edit-v6.mp4`) behebt v5-Feedback: (1) **Beat-Lock** – Beatgrid per librosa (`172,27 BPM` Double-Time, `music/beatgrid.json`), alle 38 Schnitte auf erkannten Beats (Drop bei **11,00 s**, Halbzeit-Beats ~0,68 s, 1-Beat-Schnitte nur in der Felgen-Montage), dazu ein subtiler Beat-Puls pro Beat; (2) **kein X-Ray/Kamera-Rush** mehr – stattdessen sanfter 3D-Auto-Hero-Sweep (44°, 15,80–17,16 s) über abgedunkeltem Blue-Diffuser-Slow-Mo mit Boden-Glow; (3) **Glass-Break/Wireframe komplett entfernt** (auch die Crack-Overlays); (4) **M5-Logo** ohne `overflow:hidden`/Sweep-Container, frei schwebend wie auf der Endcard, keine abgeschnittenen Kanten/Rechtecke; (5) **keine Credits mehr auf der Endcard**. Struktur: 9 Intro-Shots, 28 Drop-Shots, 1 Endcard; 38 Shots wie Jan.
-- **v7** (`OUTPUT/bmw-m5-edit-v7.mp4`): **30 fps Default**, weniger Nahaufnahmen / mehr Wide-Driving-Shots (CC-BY-Isle-of-Man-Green-M5-G90-Clip, per EDL dunkel/entsättigt auf Grau getrimmt). **Hook:** erster Clip zeigt den M5 auf nasser Waldstraße beschleunigen; **Gas-Moment bei 11,00 s** (Musik-Peak): M5 zieht an der Kamera vorbei / weg, dazu echte M5-G90-Motor-Sounds (Cold Start, Revs, Launch von Autowizja, CC BY) unter der Musik, Zoom-/Shake-Punch, Speed-Lines, Ribbon + Light-Leak. 36 Shots, alle Schnitte auf dem Beatgrid, 3D-Logo frei schwebend, sanfter 3D-Car-Hero, Collage, Endcard ohne Credits, kein Glass/Wireframe. Gerendert mit `--fps 30 --chrome <installiertes Chrome> --capture jpeg` in ~57–59 s (Details in AGENTS.md „Rendering & Performance“).
-- **v8** (`OUTPUT/bmw-m5-edit-v8.mp4`): behebt v7-Feedback. (1) **Motor-Sound durchgehend:** Cold-Start-Bett 4,4 s unter allen drei Opening-Driving-Shots (0–4,16 s), Fade erst danach. (2) **Jeden Drop-Beat mitgenommen:** 49 Drop-Shots, ein Schnitt pro erkanntem Beat (0,32–0,36 s); einzige Ausnahme 15,80–17,52 s, wo der Main-Clip weiterläuft und das Modell pro Beat pulsiert. (3) **Effekt-Budget radikal reduziert:** M-Streifen-Sweep 1×, Leaks 2×, Flares 2×, Glitch 2×, Speed-Lines nur Gas-Launch + Final-Hit, Collage 1×, Partikel subtil; keine Per-Cut-Effekte. (4) **Explodiertes 3D-Modell in Main-Clip integriert:** 15,80–17,52 s ein durchgehender Forest-Road-Driving-Shot, darüber transparentes Exploded-View-Overlay (Body, Räder, Chassis, roter Motor; `exploded.webm`), das pro Beat pulsiert und ausblendet, während der Clip weiterläuft — kein eigener 3D-Clip, kein Kamera-Rush, kein HUD. (5) **Hook geschärft:** Isle-Clip neu aufbereitet (Lanczos-Upscale, leichtes Denoise/Unsharp, SAR 1:1) und deutlich leichter gegradet. 59 Shots, 30 fps, 922 Frames, ~53–57 s Render; Plan/Selbstreview in `runs/m5-edit-v8/PLAN.md`. AGENTS.md um „Plan Before Rendering“, Beat-für-Beat-Drop, Effekt-Budget, Audio-Kontinuität, integriertes Exploded-Modell und Hook-Qualität erweitert.
+- **Track in the reference:** `akkiemi — truth yandere^^ (speed Up)` (single, 2025, label 88 СЕВЕР). Identified from the reference audio via Shazam (`shazamio`, key `853400735`); full track (89 s) downloaded from YouTube (`eUHRMzjklMA`). The reference uses the track from second 0 for its 30.7 s; correlation ~0.92 with the track segment 0–30.7 s (Jan's SFX sit on top). Tempo ~87.6 BPM half-time / ~172–173 BPM double-time; filtered build-up until ~10.3 s, drop hit ~10.4–10.5 s, full energy from ~10.9–11.0 s. Analysis in `runs/jan-song/`.
+- **v5** (`OUTPUT/bmw-m5-edit-v5.mp4`) implemented the dense-frame rules: same track, 49 shots (9 intro, 39 drop incl. 6-part wheel/brake montage, 1 end card), 3D "M5" logo before the drop, glass shatter, wireframe tunnel, M-stripe ribbons, red/orange light leaks, lens flares, X-ray 3D car (Res1n model), photo-grid collage, glitch/RGB slices, speed lines, per-shot push/shake and 3D end card. No raw "as-shot" stills; text only logo + 2-line credit.
+- **v6** (`OUTPUT/bmw-m5-edit-v6.mp4`) fixed v5 feedback: (1) **beat lock** — beat grid via librosa (`172.27 BPM` double-time, `music/beatgrid.json`), all 38 cuts on detected beats (drop at **11.00 s**, half-time beats ~0.68 s, 1-beat cuts only in the wheel montage), plus a subtle beat pulse on every beat; (2) **no X-ray/camera rush** — a gentle 3D car hero sweep (44°, 15.80–17.16 s) over darkened blue-diffuser slow-mo with floor glow; (3) **glass break/wireframe removed completely**; (4) **M5 logo** without `overflow:hidden`/sweep container, free-floating like on the end card, no clipped edges/rectangles; (5) **no credits on the end card**. Structure: 9 intro shots, 28 drop shots, 1 end card; 38 shots like Jan.
+- **v7** (`OUTPUT/bmw-m5-edit-v7.mp4`): **30 fps default**, fewer close-ups / more wide driving shots (CC BY Isle-of-Man Green M5 G90 clip, graded dark/desaturated to grey). **Hook:** first clip shows the M5 accelerating on a wet forest road; **gas moment at 11.00 s** (music peak): M5 passes/pulls away, real M5 G90 engine sounds (cold start, revs, launch from Autowizja, CC BY) under the music, zoom/shake punch, speed lines, ribbon + light leak. 36 shots, all cuts on the beat grid, 3D logo free-floating, gentle 3D car hero, collage, end card without credits, no glass/wireframe. Rendered with `--fps 30 --chrome <installed Chrome> --capture jpeg` in ~57–59 s (details in AGENTS.md "Rendering & Performance").
+- **v8** (`OUTPUT/bmw-m5-edit-v8.mp4`) fixed v7 feedback: (1) **engine sound continuous** — cold-start bed 4.4 s under all three opening driving shots (0–4.16 s), fades only afterwards; (2) **every drop beat taken** — 49 drop shots, one cut per detected beat (0.32–0.36 s); the only exception is 15.80–17.52 s, where the main clip continues and the model pulses on every beat; (3) **effect budget drastically reduced** — M-stripe sweep 1×, leaks 2×, flares 2×, glitch 2×, speed lines only gas launch + final hit, collage 1×, particles subtle; no per-cut effects; (4) **exploded 3D model integrated into the main clip** — 15.80–17.52 s is one continuous forest-road driving shot with a transparent exploded-view overlay (body, wheels, chassis, red engine; `exploded.webm`) that pulses on every beat and fades out while the clip keeps running; (5) **hook sharpened** — Isle clip re-prepped (lanczos upscale, light denoise/unsharp, SAR 1:1) and graded much more lightly. 59 shots, 30 fps, 922 frames, ~53–57 s render; plan/self-review in `runs/m5-edit-v8/PLAN.md`. AGENTS.md expanded with "Plan Before Rendering", beat-for-beat drops, effect budget, audio continuity, integrated exploded model and hook quality.
+- **Nissan GT-R R35 edit** (`OUTPUT/nissan-gtr-r35-edit.mp4`): second car edit using Kaspeer's CC BY night R35 film (regraded, 9:16), 63 shots (9 intro + 53 drop, one shot per beat + end card), 30 fps, 30.73 s, real R35 engine audio (ARMYTRIX cold start/revs + Alfisti J revs compilation, CC BY), same proven akkiemi track/beat grid, minimal effect budget, 3D GT-R wordmark, no credits, no 3D car model. Plan: `runs/gtr-edit/PLAN.md`; sources: `runs/gtr-edit/SOURCES.md`.
+- **First anime test edit — Marin Kitagawa** (`OUTPUT/marin-kitagawa-anime-edit.mp4`): soft/emotional anime style (see `assets/analysis/ANIME_EDIT_ANALYSIS.md`), 1080×1920, 30 fps, 16.90 s, 21 shots, music "Golden Brown x Love Story (slowed) Remix" — uses the **vocal-entry section** (source 30.186–47.086 s) so the **vocal entry / musical high lands on the cut at edit 2.60 s**; 4 pre-drop build-up shots, 16 post-drop shots with stronger bloom/colour/bokeh, 2.13 s hero hold with "Marin / MY DRESS-UP DARLING" title, no credits. Plan/sources in `runs/marin-edit/`.
