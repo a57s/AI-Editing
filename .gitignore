@@ -4,6 +4,7 @@ node_modules/
 # Open Edit work dirs, render caches & local preferences
 runs/
 .open-edit-prefs.json
+watermark.json
 .media/
 *.render/
 *.ranges/

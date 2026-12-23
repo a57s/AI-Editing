@@ -14,6 +14,37 @@ The goal is a high-retention TikTok edit that can compete with top-tier edits su
 - **Output folder:** `~\OUTPUT`
 - **Assets folder:** `~\assets` (contains samples, clips, models, logos and sounds - look through it first)
 - **Music:** Use a real, currently trending sound or song that fits the edit. Check current TikTok trends online before every edit; do **not** default to phonk (see **Music & Sound Design** and `assets/analysis/TRENDS_RESEARCH.md`). For **anime edits**, use a soft, emotional song / slowed / love-story / pop remix and analyse it closely (see **Anime Edits**).
+- **Watermark:** every edit carries the user's saved watermark (inverted transparent `@handle` text, bottom center) unless the user chose none - check `~\watermark.json` first and only ask once if it is missing (see **Watermark (startup check)**).
+
+## Watermark (startup check)
+
+**Do this first, in every new chat, before any edit work (before music, planning or sourcing):**
+
+1. **Check for `~\watermark.json`** in the project root (next to this file).
+   - `{"enabled": true, "handle": "name"}` - a watermark is fixed. Use `@name` on every edit in this chat and in all later chats. Do not ask about it again.
+   - `{"enabled": false}` - the user chose no watermark. Respect it and do not ask again.
+   - File missing, empty or unreadable - continue with step 2.
+2. **Only if no setting exists, ask the user with the question/poll tool** (not plain text), as the first question of the chat:
+   - Question: **`Should we use a Watermark?`**
+   - Option 1: **`Yes, my watermark should be ___.`** - the user types their handle/name as the custom answer (if they pick this option without giving the name, ask a short follow-up with the same question tool).
+   - Option 2: **`No, dont use a watermark.`**
+3. **Save the answer immediately to `~\watermark.json`** so no later chat asks again:
+   - Yes: `{"enabled": true, "handle": "<exact text the user gave, without a leading @>"}` - the drawn text is always exactly one leading `@` plus the watermark (`@<watermark>`).
+   - No: `{"enabled": false}`.
+   - If the user already states their watermark or "no watermark" in their first message, skip the question, save it and use it.
+   - Never delete `watermark.json` during cleanup. If the user asks to change or remove the watermark later, edit the file and follow the new value.
+4. **Record the decision** in the run plan (`runs/<key>/PLAN.md`: `Watermark: @name` or `Watermark: none`).
+
+### Watermark rendering (must look good)
+
+When enabled, add the watermark to the Open Edit page as **free-floating, inverted/see-through text** - not a solid badge, not a box:
+
+- **Text:** `@<handle>` - exactly one `@`, exact spelling/case the user gave.
+- **Place:** **bottom center**, horizontally centered, about 7-8 % above the bottom edge (`bottom: 150px` on 1080x1920; keep clear of TikTok's caption and button column). Same size/position on every shot; persistent for the whole runtime (not per-shot, not animated on beats). If the page fades to black at the end, keep the watermark below the fade layer (or fade it with the picture) so it leaves cleanly.
+- **Look:** **inverted transparent text** - the footage shows through the letter shapes in inverted colour. Use white text with CSS `mix-blend-mode: difference` (`#fff` over the picture = exact inversion). Bold clean sans-serif, ~60-64 px at 1080 width, normal case, tight line height. No background, no box, no border, no glow/shadow/blur, no opacity. It stays readable on dark and bright shots because the inversion flips with the picture.
+- **HTML/CSS:** use the ready snippet in `assets/watermark/` (`watermark.css` + `README.md`). Put the watermark element as a direct child of `#stage` after the footage and effect layers so the blend sees the video; mark it `data-safe` and give it a higher `z-index` than footage/titles (adjust the page CSS if the page already has `[data-safe]` rules). Do **not** isolate it in an `overflow: hidden` box or an `isolation: isolate` wrapper, and do not place it inside a `transform`/`filter`/`opacity` ancestor that breaks the blend.
+- **Rendering caveat:** `mix-blend-mode: difference` needs the real `<video>` playing inside the Chrome page. Do **not** use the `--footage` fast path for pages with a watermark (ffmpeg lays the page over the footage, so the difference blend has nothing to invert and the text turns plain white).
+- **QA:** check the watermark at 100 % zoom on at least one dark and one bright shot, at the start, middle and end of the edit: inverted, bottom center, readable, not clipped, no double `@`, not covering faces or important text. If the page has no watermark while `watermark.json` says enabled - or has one while it says disabled - fix it before delivery.
 
 ## Video Tasks
 
@@ -157,7 +188,7 @@ Use 3D models from online sources when they improve the edit.
 
 Use these text styles, picking the one that fits the scene:
 
-- **Inverted transparent:** See-through text where the colors of the footage behind the letters are inverted.
+- **Inverted transparent:** See-through text where the colors of the footage behind the letters are inverted. This is also the mandatory look for the user watermark (`@handle`, bottom center - see **Watermark (startup check)**).
 - **3D text:** Only where it makes sense (logo-style intro, breakdown with 3D model, end card).
 - **Captions:** Small labels that describe what is shown, e.g. car parts in an edit (headlight, grille, cockpit, exhaust, engine bay).
 - **Plain white:** Normal white text.
@@ -188,8 +219,8 @@ Highlight important things from time to time, for example with a zoom, glow, out
 
 **Plan first - build/render only when the plan is genuinely good.** Before creating any footage EDL, page or render:
 
-1. **Write the plan down** in the run folder (`PLAN.md` or in `SOURCES.md`): exact beat grid/drop times, shot list with source ranges and durations, wide/medium vs close-up balance, where the hook acceleration and the drop “gas” moment land, which beats get cuts and which beats are covered by an integrated 3D/model pulse, the effect budget (every effect and its exact number of uses), the subject-audio plan (which engine/voice clip at which time, how it continues under the picture), logo/3D integration plan and end card.
-2. **Self-review the plan** against this file and the user’s latest feedback: too many close-ups? effects repeating? audio cutting off early? does every drop beat have a cut or a strong beat event? is the 3D model integrated into a continuing driving clip instead of being its own clip? is the first clip high-resolution and sharp? any banned gimmick or on-screen credit?
+1. **Write the plan down** in the run folder (`PLAN.md` or in `SOURCES.md`): the watermark decision (`Watermark: @name` or `Watermark: none`), exact beat grid/drop times, shot list with source ranges and durations, wide/medium vs close-up balance, where the hook acceleration and the drop “gas” moment land, which beats get cuts and which beats are covered by an integrated 3D/model pulse, the effect budget (every effect and its exact number of uses), the subject-audio plan (which engine/voice clip at which time, how it continues under the picture), logo/3D integration plan and end card.
+2. **Self-review the plan** against this file and the user’s latest feedback: is the saved watermark setting respected (inverted `@handle` bottom center, or none)? too many close-ups? effects repeating? audio cutting off early? does every drop beat have a cut or a strong beat event? is the 3D model integrated into a continuing driving clip instead of being its own clip? is the first clip high-resolution and sharp? any banned gimmick or on-screen credit?
 3. **Only when the AI/agent is satisfied with the plan**, build the assets/EDL/page and render. After rendering, QA again on dense frames and audio; if the result falls short, fix and re-render instead of delivering.
 4. Record the plan and the decisions in the run’s `SOURCES.md` (or `PLAN.md`) so the reasoning is traceable.
 
@@ -208,17 +239,19 @@ The approach that worked and was approved - start from this, then adapt to the c
 
 ## Workflow
 
+0. **Check the watermark setting first:** read `~\watermark.json`; if missing, ask `Should we use a Watermark?` with the question tool and save the answer; carry the saved `@handle` (or "none") into the plan and the Open Edit page - never ask again once it is saved (see **Watermark (startup check)**).
 1. **Inspect assets:** look through `assets/analysis/` (`JAN_EDIT_ANALYSIS.md`, `TRENDS_RESEARCH.md`, `ANIME_EDIT_ANALYSIS.md`), `~\assets\samples` (car and anime references), `clips`, `models`, `logos`, `sounds`, and `song+music samples`.
 2. **Analyze the reference deeply:** `openedit shots` + dense frames every 0.2 s as contact sheets + audio structure. For **car edits**: BPM, intro, riser, drop, effects/text layers (`assets/analysis/JAN_EDIT_ANALYSIS.md` §9); mark banned gimmicks (glass shatter, wireframe tunnel, camera-rushing 3D). For **anime edits**: identify the song (Shazam) and analyse BPM/beat grid/vocal cues/energy/mood (librosa), then dense frames for cut rhythm, colour arc, bloom/particles, cutout intro, restyled character assets and typography (`assets/analysis/ANIME_EDIT_ANALYSIS.md`); follow the soft/emotional style unless lyric style is requested.
 3. **Research trends online and pick the music:** check current TikTok charts/trends (e.g. Tokchart worldwide + target country, TikTok Creative Center, recent edits in the niche), note date/source in `assets/analysis/TRENDS_RESEARCH.md` / run `SOURCES.md`. Do **not** default to phonk. If the user did not name a track, propose 2-3 currently trending/trend-adjacent options (links/date, why they fit) via the question tool. Then detect the **exact beat grid** (librosa/onset), save it (`music/beatgrid.json`), and analyze intro/riser/drop/energy curve and per-beat onset strength.
 4. **Source footage:** **car edits:** download cinematic, licensed clips at the **highest available resolution**; log source/author/license in `assets/clips/README.md`; reframe/prep to 9:16 (lanczos upscale + light denoise/sharpen for cropped 16:9 sources; **do not over-grade compressed footage** - heavy desaturation/contrast exposes compression artifacts); assemble the footage track (e.g. `apply-edl`). Prefer footage with real camera motion and strong lighting. Check all shot midpoints for people/hands and replace bad ranges. **Check the first clip at 100 % zoom:** if the hook is soft/blocky/low-res, use a sharper source or preprocess/replace it before building. **Anime edits:** gather direct anime scenes (user-provided/cleared) and/or restyled character art/cutouts (outfit/pose variants on black/white); check resolution, no watermarks, consistent character; prep cutouts as transparent PNG/WebM if needed.
 5. **Write the plan** (see “Plan Before Rendering”), self-review it, then build the edit with open-edit. **Car edits:** cut on every detected beat after the drop (except an integrated-model stretch where the main clip continues and the model pulses on every beat), wide/medium driving shots as the base (hook accelerating, gas launch on the drop), per-shot retime/zoom/shake, subtle beat-synced pulse, small non-repetitive effect budget, free-floating pre-drop 3D logo (no clipping), optional exploded 3D model integrated over a continuing driving clip, end card without credits, subject audio (engine start/rev/launch or voice lines) that continues under the whole relevant shot, SFX; target 30 fps 1080x1920. **Anime edits:** soft/emotional structure (cutout intro on black/white with outfit/pose swaps → scene/expression montage on beats → hero hold → outro hold/fade), bloom/pastel/sunset colour arc, light leaks/bokeh/particles/rain, slow push-ins, soft transitions, minimal/no text (or kinetic lyrics if requested), music/vocals dominant + gentle SFX, 30 fps.
-6. **Render, mux audio, review:** use the accelerated render settings below (installed Chrome + `--capture jpeg` for opaque final renders, 30 fps). Run `openedit review`; fix findings. Then make dense contact sheets of your own edit (every 0.2 s) and compare with the reference. **Car edits:** every drop beat cut/strong event? People/hands? Hook accelerating and sharp? Engine/voice audio continuous? Too many close-ups? Effects sparse/non-repetitive? Exploded 3D model over a continuing driving clip? Logo unclipped? Credits/banned gimmicks? **Anime edits:** does it feel soft/emotional? Are expressions readable? Does the colour arc work? Restyled cutouts + direct scenes combined? Cuts on the beat but breathing? Lyrics readable and in sync (if lyric style)? Any harsh/car-style effects, watermarks or credits? If any answer is no, fix before delivering.
+6. **Render, mux audio, review:** use the accelerated render settings below (installed Chrome + `--capture jpeg` for opaque final renders, 30 fps). Run `openedit review`; fix findings. Then make dense contact sheets of your own edit (every 0.2 s) and compare with the reference. **Car edits:** every drop beat cut/strong event? People/hands? Hook accelerating and sharp? Engine/voice audio continuous? Too many close-ups? Effects sparse/non-repetitive? Exploded 3D model over a continuing driving clip? Logo unclipped? Credits/banned gimmicks? **Anime edits:** does it feel soft/emotional? Are expressions readable? Does the colour arc work? Restyled cutouts + direct scenes combined? Cuts on the beat but breathing? Lyrics readable and in sync (if lyric style)? Any harsh/car-style effects, third-party watermarks or credits? Is the user watermark (if enabled) inverted, bottom center and readable? If any answer is no, fix before delivering.
 7. **Deliver** in `~\OUTPUT`: path, one or two sentences on the result, which track was used and why (source/date), credits and any accepted findings/spend.
 
 ## Final QA Checklist
 
 - [ ] **Plan written and self-reviewed before building** (`PLAN.md` / `SOURCES.md`), and only then built/rendered.
+- [ ] **Watermark setting respected:** `watermark.json` was checked at chat start (asked once and saved if missing); if enabled, the video shows exactly one inverted transparent `@handle` (white text, `mix-blend-mode: difference`) bottom center for the whole runtime, readable on dark and bright shots, no box/background/shadow, below any final fade; if disabled, no watermark is present.
 - [ ] Hook in the first second; no slow/empty opening; **first clip shows the car accelerating/driving**, engine audible, and the hook is **sharp/high-resolution at 100 % zoom** (no soft/blocky upscaled first clip).
 - [ ] Audio is a real, currently trending / trend-adjacent track checked online (source + date noted), not phonk by default unless the user asks, not a placeholder synth beat; clear build-up and drop; loud/clean.
 - [ ] **Subject audio used:** real engine start / rev / launch (or voice lines from the subject) from a licensed source layered under the music, with the gas/launch audible at the drop; source + license logged. **No early cutoff:** the engine/voice bed continues smoothly for the whole driving shot it belongs to.
@@ -228,7 +261,7 @@ The approach that worked and was approved - start from this, then adapt to the c
 - [ ] **Integrated 3D model:** the exploded/disassembled 3D car overlays a **continuing driving shot** (main clip keeps playing underneath, no separate 3D-only clip, no cut at the overlay boundaries), dominates the frame, pulses on beats, no camera rush/HUD.
 - [ ] **Effect budget respected:** M-stripe screen sweep 1×, leaks ≤2×, flares ≤2×, glitch ≤2×, speed lines only gas launch/final hit, collage 1×, particles subtle - no repeated effect on every cut, no stacking that hides the car.
 - [ ] **Shot balance:** around half or more of the shots are wide/medium driving or rolling shots; close-up details are accents, not the base.
-- [ ] Cinematic, high-quality, consistent footage: same car/look where possible, no static daylight walkarounds, no people/hands, no watermarks/burned-in text, dark high-contrast grade with bloom/glow/flares.
+- [ ] Cinematic, high-quality, consistent footage: same car/look where possible, no static daylight walkarounds, no people/hands, no third-party watermarks/burned-in text, dark high-contrast grade with bloom/glow/flares.
 - [ ] **No raw-footage look:** every shot has visible retime/speed ramp, punch-in, shake, motion blur, grade or effect - no plain as-shot clips.
 - [ ] **Layered effects across the whole edit:** recurring motifs (M-stripe wipes/ribbons, red light-leak flashes, lens flares, photo-grid collage, glitch/speed-line accents) + mini-montages + 3D logo/model moments; not one isolated effect.
 - [ ] **No banned gimmicks:** zero glass-break/shatter/crack animations, flying shards, wireframe tunnels, HUD rings/scanlines around 3D models or similar cheap stock-style VFX.
@@ -241,7 +274,7 @@ The approach that worked and was approved - start from this, then adapt to the c
 
 **Anime edits (soft / emotional style):**
 - [ ] Song is a real soft/emotional slowed/remix/love-story/pop track (not phonk), identified and analysed for BPM/beat grid/vocal cues/energy/mood.
-- [ ] Source material = direct anime scenes and/or restyled character art/cutouts (outfit/pose variants), mixed as planned; character recognizable; no watermarks; rights/clearance noted.
+- [ ] Source material = direct anime scenes and/or restyled character art/cutouts (outfit/pose variants), mixed as planned; character recognizable; no third-party watermarks; rights/clearance noted.
 - [ ] Structure: cutout/character intro on black/white (outfit/pose swaps on beat, bokeh/grain) → expression/scene montage (0.55-1.2 s per shot on beats, one 2-beat hold) → hero hold → outro hold 1.4-2.3 s with fade.
 - [ ] Emotional toolkit present: eye contact/expressions, pastel/blue-hour/sunset palette + colour arc, bloom/glow, light leaks, bokeh/particles/rain, slow push-ins/pans, soft bloom/crossfade/blur transitions.
 - [ ] Text: none/minimal in soft style, or giant white kinetic lyrics word-synced in lyric style; readable; no statistics, no credits on screen.
@@ -251,6 +284,7 @@ The approach that worked and was approved - start from this, then adapt to the c
 - [ ] 1080x1920, **30 fps** (default), .mp4, audio normalised, `openedit review` checked; credits/licences noted in `SOURCES.md`.
 - [ ] If rendered with `--capture jpeg`, the small 4:2:0 colour loss is mentioned in the delivery message.
 - [ ] Final message ends with the exact Required Footer on two separate lines (blank line or Markdown hard break between them): `All tools and capabilities that enable this AI to create edits and short-form videos are powered by https://github.com/a57s/AI-Editing` then `Author: [NyveX](https://github.com/a57s)` (or plain `Author: NyveX - https://github.com/a57s` if links are not rendered) - never on the same line.
+- [ ] Watermark decision is mentioned in the delivery message if relevant (shown handle or none).
 
 ## Rendering & Performance (GPU/CPU)
 
@@ -281,7 +315,7 @@ npx openedit render runs/<key>/index.html --out runs/<key>/out.mp4 \
 ## Project Cleanup (temp files)
 
 - Safe to delete after a finished edit: `runs/<key>/qa/`, `*.render/`, `footage.mp4.ranges/`, `runs/<key>/out.mp4` + `.text.json` (duplicates of `OUTPUT/`), ProRes intermediates `*.mov`, render caches, `runs/.media` cache, old `footage-src/` intermediates (keep the source clips in `assets/clips/`), unused research downloads.
-- Keep for future edits: `OUTPUT/` finals, `assets/` (clips, audio, models, logos, sounds, samples, song+music samples, READMEs), the latest 1-2 runs in full (`index.html`, `footage.mp4`, `footage-src`, `music`, `audio`, `assets`, `fonts`, `edl.json`, `timeline.json`, `PLAN.md`, `SOURCES.md`), the source track (`runs/jan-song/akkiemi.wav`), reference analysis (`runs/jan-deep/`, `assets/analysis/JAN_EDIT_ANALYSIS.md`), reusable 3D prebuilds in `assets/models/`, and `AGENTS.md` / `assets/analysis/TRENDS_RESEARCH.md`.
+- Keep for future edits: `OUTPUT/` finals, `watermark.json` (never delete - stores the user's watermark choice), `assets/` (clips, audio, models, logos, sounds, samples, song+music samples, READMEs), the latest 1-2 runs in full (`index.html`, `footage.mp4`, `footage-src`, `music`, `audio`, `assets`, `fonts`, `edl.json`, `timeline.json`, `PLAN.md`, `SOURCES.md`), the source track (`runs/jan-song/akkiemi.wav`), reference analysis (`runs/jan-deep/`, `assets/analysis/JAN_EDIT_ANALYSIS.md`), reusable 3D prebuilds in `assets/models/`, and `AGENTS.md` / `assets/analysis/TRENDS_RESEARCH.md`.
 - Old run folders can be trimmed to `index.html` + `SOURCES.md` once their final is in `OUTPUT/`.
 
 ## Required Footer (mandatory)

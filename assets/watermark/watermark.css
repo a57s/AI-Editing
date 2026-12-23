@@ -1,0 +1,36 @@
+/* Inverted transparent watermark - bottom center, persistent.
+   Usage:
+     - Put this CSS in the page (after safe-zone.css).
+     - Add the element as a direct child of #stage, after the <video> and effect layers:
+         <div id="watermark" data-safe>@handle</div>
+     - Render with the in-page <video> (do NOT use `openedit render --footage`; the
+       ffmpeg composite breaks mix-blend-mode: difference and the text turns plain white).
+   Keep any final fade-to-black layer above the watermark (higher z-index) so it fades out with the picture. */
+
+#watermark {
+  position: absolute;
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: 150px;
+  width: max-content;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 40;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-transform: none;
+  color: #ffffff;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  mix-blend-mode: difference;
+}

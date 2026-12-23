@@ -21,6 +21,7 @@
 
 - **Car edits** - cinematic night/road footage, real engine audio, beat-locked cuts on every drop beat, minimal non-repetitive effects, 3D wordmarks, optional exploded 3D model over a continuing driving shot, 30 fps, 9:16.
 - **Anime edits** - soft, emotional edits: direct anime scenes + restyled character cutouts (outfit/pose variants), slowed/remix/love-story music, cutout intro → vocal-entry drop → expression montage → hero hold with title, bloom/pastel/sunset colour arcs, minimal text (or kinetic lyrics when requested).
+- **Saved watermark** - on the first chat the agent asks once whether to add a watermark; the answer is saved in `watermark.json` and applied to every later edit as inverted transparent `@handle` text, bottom center (or no watermark if declined).
 - **A disciplined workflow** - plan first and self-review before building, lock cuts to the real beat grid, render with an accelerated 30 fps pipeline, QA with dense frames and `openedit review`, clean up temp files, document sources and licences.
 
 The rules are written for an AI agent in [`AGENTS.md`](AGENTS.md); the reference breakdowns live in [`assets/analysis/`](assets/analysis/).
@@ -47,6 +48,8 @@ Make a soft anime edit of Marin Kitagawa from My Dress-Up Darling
 
 Starting a **new chat with this folder as the project folder** is what loads the project rules and the bundled `open-edit` skill (`.agents/skills/open-edit`, `.claude/skills/open-edit`) - without it, the agent does not get these capabilities.
 
+On the first chat (when no `watermark.json` exists yet), the agent also asks **Should we use a Watermark?** with the options **Yes, my watermark should be ___.** and **No, dont use a watermark.** The answer is saved to `watermark.json` in this folder, so later chats reuse it without asking again.
+
 ## Quick start
 
 ```bash
@@ -63,11 +66,12 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 
 | Piece | Role |
 | --- | --- |
-| [`AGENTS.md`](AGENTS.md) | The full rulebook the agent reads automatically: role, output defaults, plan-before-rendering, music/beat rules, car + anime edit structures, effect budgets, audio rules, 3D/logo rules, banned gimmicks, 30 fps rendering acceleration, cleanup, QA checklist and required footer. |
+| [`AGENTS.md`](AGENTS.md) | The full rulebook the agent reads automatically: role, watermark startup check, output defaults, plan-before-rendering, music/beat rules, car + anime edit structures, effect budgets, audio rules, 3D/logo rules, banned gimmicks, 30 fps rendering acceleration, cleanup, QA checklist and required footer. |
 | `.agents/skills/open-edit`, `.claude/skills/open-edit` | The bundled **open-edit** skill: how to cut, reframe, render, mux audio, review and QA with the Open Edit CLI. |
 | [`assets/analysis/`](assets/analysis/) | Reference analyses used for planning: `JAN_EDIT_ANALYSIS.md` (car edit benchmark), `ANIME_EDIT_ANALYSIS.md` (soft/emotional anime style, songs, beat grids, emotional toolkit), `TRENDS_RESEARCH.md` (music trend check). |
+| [`assets/watermark/`](assets/watermark/) | Ready inverted-watermark CSS (`watermark.css`) and usage/QA notes; the saved choice lives in `watermark.json` at the project root. |
 | `assets/clips`, `assets/models`, `assets/logos`, `assets/sounds`, `assets/samples`, `assets/song+music samples` | Local media folders with source/licence READMEs; binaries stay out of git. |
-| `OUTPUT/`, `runs/` | Local deliverables and per-edit working folders (plans, EDLs, pages, renders, QA) - created locally, git-ignored. |
+| `OUTPUT/`, `runs/`, `watermark.json` | Local deliverables, per-edit working folders and the saved watermark choice - created locally, git-ignored (`watermark.json` is never deleted by cleanup). |
 
 ## Edit styles
 
@@ -79,8 +83,16 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 | Structure | Hook → build → pre-drop logo → gas launch on drop → every-beat cuts (optional integrated exploded 3D model) → end card | Quiet build-up/cutout intro → vocal-entry drop (bloom burst, brighter palette) → expression montage → hero hold + title → fade |
 | Look | Dark high-contrast, cool shadows, red/blue accents, minimal non-repetitive effects | Pastel/blue-hour/sunset, bloom, light leaks, bokeh/particles/rain, soft transitions, colour arc as feeling |
 | Text | Model/logo + tiny end title; **no credits on screen** | None/minimal; optional giant white kinetic lyrics; **no credits on screen** |
+| Watermark | Saved inverted transparent `@handle`, bottom center (or none) | Saved inverted transparent `@handle`, bottom center (or none) |
 | Audio | Real engine/launch/voice audio continuing under the picture + SFX, −14 LUFS | Song/vocals dominant + gentle SFX, −14 LUFS |
 | Output | 1080×1920, 30 fps, H.264 + AAC `.mp4` | 1080×1920, 30 fps, H.264 + AAC `.mp4` |
+
+## Watermark
+
+- **Asked once, saved forever:** at the start of the first chat the agent checks for `watermark.json` in the project root. If it exists, the saved choice is used silently; only when it is missing does the agent ask **Should we use a Watermark?** (`Yes, my watermark should be ___.` / `No, dont use a watermark.`).
+- **Saved format:** `{"enabled": true, "handle": "name"}` renders `@name`; `{"enabled": false}` means no watermark. Both are remembered across chats; change the file (or ask the agent) to update it.
+- **Look:** inverted transparent text (white text over `mix-blend-mode: difference`, so the footage shows through inverted), bold sans-serif ~60 px, **bottom center** at `bottom: 150px`, persistent for the whole runtime. No background, box, border, glow or shadow.
+- **Implementation:** copy the snippet from [`assets/watermark/watermark.css`](assets/watermark/watermark.css) and [`assets/watermark/README.md`](assets/watermark/README.md). Render with the in-page `<video>` (not the `--footage` fast path, which breaks the difference blend).
 
 ## Project structure
 
@@ -96,23 +108,26 @@ AI-Editing/
 │  ├─ logos/                    # Brand logos + README
 │  ├─ samples/                  # Reference TikToks for analysis
 │  ├─ song+music samples/       # Example edit-music clips
-│  └─ sounds/                   # SFX library
+│  ├─ sounds/                   # SFX library
+│  └─ watermark/                # Inverted watermark CSS snippet + usage/QA notes
 ├─ .agents/skills/open-edit/    # Bundled skill (shared with .claude/skills)
-├─ .gitignore                   # Excludes media, renders, caches, work dirs
+├─ .gitignore                   # Excludes media, renders, caches, work dirs, watermark.json
 ├─ package.json                 # Open Edit CLI dependency
 ├─ skills-lock.json
+├─ watermark.json               # Saved watermark choice (local, git-ignored, never deleted)
 ├─ OUTPUT/                      # Final .mp4 renders (local, git-ignored)
 └─ runs/<key>/                  # Per-edit plans, EDLs, pages, renders, QA (local, git-ignored)
 ```
 
 ## Workflow
 
-1. **Plan first, render second.** The agent writes `runs/<key>/PLAN.md` (song + beat grid + vocal entry/drop, shot list, footage/restyle material, colour arc, effect budget, audio plan, text plan) and self-reviews it against `AGENTS.md` and the latest user feedback.
+0. **Watermark first.** The agent checks `watermark.json`; if missing, it asks **Should we use a Watermark?** via the question tool and saves the answer. The saved `@handle` (or none) goes into the plan and the page.
+1. **Plan first, render second.** The agent writes `runs/<key>/PLAN.md` (watermark decision, song + beat grid + vocal entry/drop, shot list, footage/restyle material, colour arc, effect budget, audio plan, text plan) and self-reviews it against `AGENTS.md` and the latest user feedback.
 2. **Source & prep.** Download licensed/CC footage and real subject audio (car) or collect direct anime scenes / restyled character art (anime); log sources and licences in `assets/clips/README.md` and `runs/<key>/SOURCES.md`.
 3. **Beat-lock the edit.** Detect the exact beat grid with librosa; cuts and key effects land on detected beats/drop hits (car: every drop beat; anime: cuts every 1-3 beats, visual high on the vocal entry).
-4. **Build & render at 30 fps.** Open Edit page + 1080×1920, 30 fps, installed Chrome + JPEG capture for opaque renders (~55-60 s for ~30 s).
-5. **QA.** `openedit review`, dense contact sheets every 0.2 s, no people/hands/watermarks/burned-in text, no credits on screen, no banned gimmicks, audio continuity, readable text.
-6. **Deliver & clean.** Final `.mp4` in `OUTPUT/`, credits in `SOURCES.md` + delivery message, temp QA/render caches removed.
+4. **Build & render at 30 fps.** Open Edit page + 1080×1920, 30 fps, installed Chrome + JPEG capture for opaque renders (~55-60 s for ~30 s); add the inverted `@handle` watermark when enabled.
+5. **QA.** `openedit review`, dense contact sheets every 0.2 s, watermark checked on dark and bright shots, no people/hands/third-party watermarks/burned-in text, no credits on screen, no banned gimmicks, audio continuity, readable text.
+6. **Deliver & clean.** Final `.mp4` in `OUTPUT/`, credits in `SOURCES.md` + delivery message, temp QA/render caches removed (`watermark.json` is kept).
 
 ## Rendering performance
 
@@ -144,6 +159,7 @@ JPEG capture keeps chroma at half resolution (small 4:2:0 loss, disclosed in del
 - **1080×1920 (9:16), 30 fps, H.264 + AAC `.mp4`**
 - Real song drives the cut; no placeholder synth beats; audio normalised to **−14 LUFS**
 - Licensed or user-cleared footage; credits documented in `SOURCES.md` and shown in the delivery message - **never as on-screen credits**
+- Inverted transparent `@handle` watermark bottom center when `watermark.json` is enabled; none when disabled
 - No statistics, no decorative motion graphics, no glass-shatter/wireframe/camera-rush gimmicks
 - Plan-first, self-reviewed, QA'd with dense frames and `openedit review`
 
