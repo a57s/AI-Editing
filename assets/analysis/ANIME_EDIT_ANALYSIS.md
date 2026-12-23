@@ -154,3 +154,13 @@ Gemeinsam: **kein Phonk, kein Car-Edit-Vibe.** Weiche, gefühlvolle Musik (Slowe
 5. **Text:** Standard keiner; optional 1–3 kurze lyrische Zeilen oder Kinetic Lyrics (wortweise, 2–4 Frames/Word, weiß, Schatten).
 6. **Audio:** Song + sanfte SFX (Whoosh/Chime/Impact) auf Intro/Drop/Outro; keine harten Motor-/Glas-Sounds; −14 LUFS.
 7. **Render/QA:** 30 fps, 1080×1920, `openedit review`, dichte Frames prüfen (Gefühl, Bloom, Farbbogen, Beat-Lock, keine harten Effekte), Credits nur in `SOURCES.md`.
+
+---
+
+## 8. Erster Test-Edit: Marin Kitagawa (My Dress-Up Darling)
+
+- Datei: `OUTPUT/marin-kitagawa-anime-edit.mp4` — 1080×1920, 30 fps, **16,90 s**, 21 Shots (20 weiche Cuts ≈ 0,73–0,80 s + 2,03 s Hero-Hold), inszeniert nach dem Soft-Stil von `va4nt.vfx` / `tsubeka` / `.varro_`.
+- Musik: **Golden Brown x Love Story (slowed) Remix** — FantasyCore, ~161,5 BPM, Cuts auf dem 2-Beat-Raster.
+- Material: direkte Marin-Solo-Szenen aus zwei Clip-Packs (kein AI-Restyling in diesem Test); dunkle Sofa-Porträts, Winter-Fellmantel, Cap+Handy-Lächeln, Wink mit gelbem Funkel-Hintergrund, Side-Profile, Park-Lächeln; Farbbogen Kühlblau → Rosa → Pfirsich/Gold → Sunset/Violett → sanftes Blau/Weiß.
+- Look: weicher Farb-Wash pro Shot, Top-Bloom, wandernder warmer Light-Leak, 18 große Bokeh-Kreise + 26 Sparkles, sanfter Bloom-Flash auf den Cuts, langsame Push-Ins/Pans, kein Shake/Glitch/3D. Titel nur im Hero-Hold: „Marin“ (Playfair Display Italic) + „MY DRESS-UP DARLING“ (Bebas Neue), Fade zu Schwarz, keine Credits.
+- Plan/Self-Review: `runs/marin-edit/PLAN.md`; Quellen/Credits: `runs/marin-edit/SOURCES.md`. `openedit review`: 8 passed, 0 findings.
