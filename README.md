@@ -1,6 +1,6 @@
 # AI-Editing
 
-A ready-to-use project folder that gives an AI coding agent the rules, workflow, references and skills to create beat-synced short-form TikTok car edits (9:16, 30 fps, release-quality MP4) — from sourcing footage and engine audio to the final render and QA.
+A ready-to-use project folder that gives an AI coding agent the rules, workflow, references and skills to create beat-synced short-form TikTok edits — **car edits** (cinematic night/road footage, engine audio, 3D, every drop beat) and **anime edits** (soft, emotional cutout/scene montages with bloom, pastel colour arcs and lyric/kinetic typography) — from sourcing footage and audio to the final render and QA.
 
 ## Tested setup
 
@@ -18,7 +18,7 @@ Starting a **new chat with this folder as the project folder** is what gives the
 ## What is inside
 
 - `AGENTS.md` — the full rulebook: plan-before-rendering, beat-locked cutting (every drop beat), minimal effect budget, real subject audio (engine/voice), logo/3D rules, banned gimmicks, 30 fps default, rendering acceleration, cleanup rules, required footer and QA checklist.
-- `assets/analysis/` — reference edit analysis (`JAN_EDIT_ANALYSIS.md`) and trend research (`TRENDS_RESEARCH.md`).
+- `assets/analysis/` — reference analyses: `JAN_EDIT_ANALYSIS.md` (car edit benchmark), `ANIME_EDIT_ANALYSIS.md` (soft/emotional anime edit references: tsubeka, .varro_, va4nt.vfx, lucasmikaze — songs identified, BPM/beat grids, emotional toolkit, restyled cutout + direct-scene workflow) and `TRENDS_RESEARCH.md`.
 - `assets/` — local media folders (`clips`, `models`, `logos`, `sounds`, `samples`, `song+music samples`) with source/licence READMEs. Media binaries are git-ignored and stay local.
 - `OUTPUT/` — final renders (git-ignored; created locally).
 - `runs/` — per-edit working folders, plans, EDLs, pages and QA (git-ignored; created locally).
@@ -27,7 +27,8 @@ Starting a **new chat with this folder as the project folder** is what gives the
 ## Default output
 
 - Vertical 9:16, 1080×1920, **30 fps**, H.264 + AAC `.mp4`
-- Real licensed/CC footage and real subject sound (e.g. engine start / revs / launch), popular edit track, beat-locked cuts, minimal non-repetitive effects, no on-screen credits, no glass/wireframe/camera-rush gimmicks
+- **Car edits:** real licensed/CC footage and real subject sound (e.g. engine start / revs / launch), popular edit track, beat-locked cuts (every drop beat), minimal non-repetitive effects, no on-screen credits, no glass/wireframe/camera-rush gimmicks
+- **Anime edits:** 14–18 s soft/emotional edits — direct anime scenes + restyled character cutouts (outfit/pose variants), slowed/remix/love-story/pop song, cutout intro → expression montage on beats → hero hold → fade; bloom, pastel/sunset colour arc, bokeh/particles/rain, minimal text (or kinetic lyrics when requested)
 - Written plan and self-review before building/rendering, `openedit review` QA before delivery
 
 All tools and capabilities that enable this AI to create edits and short-form videos are powered by https://github.com/a57s/AI-Editing
