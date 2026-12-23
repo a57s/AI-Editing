@@ -1,0 +1,51 @@
+# Online trend research (checked 2026-12-22/23)
+
+Goal: verify which sounds/songs are currently trending on TikTok before changing the music rules. User feedback: phonk has not been trending for months and should not be the default.
+
+## Sources
+
+- Tokchart — Trending TikTok audios (worldwide, updated 2026-12-22): https://tokchart.com/tiktok-trending-sounds
+- Tokchart — Trending TikTok songs (worldwide, updated 2026-12-22): https://tokchart.com/tiktok-trending-songs
+- Tokchart — Aktuelle TikTok Songs Deutschland (updated 2026-12-22): https://tokchart.com/de/tiktok-songs
+- Tokchart — TikTok top songs by genre, December 2026: https://tokchart.com/genre-charts
+- Tokchart News — Top TikTok songs of October 2026: https://tokchart.com/news/top-tiktok-songs-october-2026
+
+## What is trending around 22 Dec 2026
+
+**Worldwide top songs (Tokchart):**
+1. Last Christmas — Wham!
+2. All I Want for Christmas Is You — Mariah Carey
+3. Me Gan Gan — EF Moon
+4. ULTI AGAD — Grizzy Bub
+5. Sayangku, Cintaku, Manisku — DJ fidel
+6. Alice — Gdee
+7. Cochita Consentida — Nico Salas
+8. Demasiado Fanfarrón — Prieto Gang
+9. 1 Atau 2 — Laila Ayu
+10. Ishqa (From "Dar-E-Nijaat") — Nabeel Shaukat Ali, Naveed Nashad, Osaf Fateh Ali Khan
+
+**Worldwide top audios** are dominated by Christmas covers/jazz ("We Wish you a Merry Christmas" cover by neozilla, "Santa's Christmas Jazz Party" by Ella Frostlight, "Christmas" by Axby) plus viral original audios (drkpaint, diitaad, phoebe swaninger, aryykim, Nelson Ortiz, xtpxttxn) and "The End Of The World" by SIENNA SPIRO (from Avengers: Doomsday).
+
+**Germany top songs (Tokchart DE):**
+Jenny – Instrumental (Studio Killers), Last Christmas (Wham!), I'm with You (Avril Lavigne), Не виновен (Icegergert, A-THIS 52), Lonely (NANA, Booya Family), Shotta's. (Season 25), Housewife (Tate McRae), Coming Up Roses (Harry Styles), Deck The Hall (Nat King Cole), All I Want for Christmas Is You (Mariah Carey).
+
+**October 2026 monthly chart / editorial notes:**
+- #1 BbY WOW (Rusowsky, KAROL G, Judeline) — Latin urban; global dance trend.
+- Nicole Kidman (ADÉLA) — pop; dramatic outfit reveal trend.
+- Runaway (AURORA) — older song having a new wave under stills/motivational text.
+- Lightup (N.A.S.A.) — afro-beat comedy skit sound.
+- Cinderella (Mac Miller) — mashed into fast-cut **"jedag jedug" remix edits** in Indonesia/SE Asia.
+- Ain't In LA (ADÉLA) — trend includes **pink CapCut lyric edits**.
+- Tokchart notes AI-made tracks are entering the charts and throwbacks (Katy Perry, Mac Miller, AURORA, Lady Gaga, Doja Cat) keep returning.
+
+**Genre charts December 2026 (Electronic):** Last Christmas, Song JD Habibi (AFGAN-Z), Forget (Pogo), I Remember (Kaskade & deadmau5), Gandeng Dua (MasdanRimex). No phonk in the visible top charts. Rock includes Last Christmas, Alice (Gdee), Drop news for you, The One That Got Away (Katy Perry).
+
+## Takeaways
+
+1. **Phonk is not the default anymore.** It does not appear in the current worldwide, German or genre top charts. Do not pick phonk unless the user asks for it or it is currently trending in the target niche.
+2. **Trends are fast and split by region/niche.** Christmas/holiday music dominates right now (late December 2026) — use only if seasonal fits or user wants it; otherwise avoid holiday music for a car edit.
+3. **Fast-cut remixes are trending formats:** "jedag jedug" fast-cut remixes (e.g. Cinderella x jedag jedug), slowed + reverb versions, lyric/CapCut-style edits. These fit edit pacing better than plain album audio.
+4. **Current song pool (non-holiday):** BbY WOW, Nicole Kidman / Ain't In LA (ADÉLA), Runaway (AURORA), Cinderella (Mac Miller, remix/jedag jedug), ULTI AGAD, Alice (Gdee), Jenny (Studio Killers), I'm with You (Avril Lavigne), Housewife (Tate McRae), Coming Up Roses (Harry Styles), I Remember (Kaskade & deadmau5), plus viral original audios.
+5. **Always re-check before each new edit** (tables change daily) and validate inside the car-edit niche on TikTok/YouTube (search recent edits / hashtags, look at the sound name they use). Charts show general TikTok, not specifically car edits.
+6. If the user does not name a song: propose 2–3 currently trending options checked online (with links/date) and ask. Do not assume phonk.
+7. For car edits, pick a currently trending/trend-adjacent track with a clear beat/build-up/drop (or a trending remix such as jedag jedug / slowed / beat edit) and cut the visual structure to that track's actual energy curve.

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "open-edit": {
+      "commit": "9dc3ca0f6584121f1a089c0488d925c1358cb8a7",
+      "computedHash": "c64d363c20d5cb3eea03959f78d0d2af9d64bfbd798763f6beaacb4517dea670",
+      "skillPath": ".claude/skills/open-edit/SKILL.md",
+      "source": "veedstudio/open-edit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

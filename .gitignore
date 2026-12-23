@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Open Edit work dirs, render caches & local preferences
+runs/
+.open-edit-prefs.json
+.media/
+*.render/
+*.ranges/
+*.text.json
+
+# Rendered deliverables (large binaries — regenerate locally into OUTPUT/)
+OUTPUT/
+
+# Third-party / downloaded media (licences differ — see READMEs in assets/)
+assets/clips/*
+!assets/clips/README.md
+assets/logos/*
+!assets/logos/README.md
+assets/models/*
+!assets/models/README.md
+!assets/models/*.CREDITS.md
+assets/samples/
+assets/sounds/
+assets/song+music samples/
+
+# Binary media / 3D assets anywhere else
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.raw
+*.glb
+*.gltf
+*.blend
+*.fbx
+*.obj
+*.psd
+
+# Logs, temp files & OS noise
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env / secrets
+.env
+.env.*
+.claude/settings.local.json

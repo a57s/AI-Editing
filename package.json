@@ -1,0 +1,7 @@
+{
+  "name": "deepseek-video-editing",
+  "private": true,
+  "devDependencies": {
+    "@veedstudio/openedit-cli": "0.11.2"
+  }
+}
