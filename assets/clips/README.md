@@ -6,9 +6,9 @@ All clips in this folder are Creative Commons Attribution ("reuse allowed") vide
 | --- | --- | --- | --- | --- | --- |
 | `bmw-the-new-m5-official.mp4` | THE NEW BMW M5. | BMW Deutschland | https://www.youtube.com/watch?v=2VTSNZipu0A | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v4.mp4`, `v5`, `v6` (all footage) |
 | `bmw-m5-2025-interior-exterior.mp4` | 2025 BMW M5 - Interior and Exterior | Cars Media | https://www.youtube.com/watch?v=HCk2YJLhKfg | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v3.mp4` |
-| `bmw-m5-g90-isle-of-man-green.mp4` | BMW M5 G90 – Isle of Man Green | Speedhunters_1 | https://www.youtube.com/watch?v=B2KGCWXB_uc | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v3.mp4`, `OUTPUT/bmw-m5-edit-v7.mp4` (wide driving shots, regraded dark/grey) |
+| `bmw-m5-g90-isle-of-man-green.mp4` | BMW M5 G90 - Isle of Man Green | Speedhunters_1 | https://www.youtube.com/watch?v=B2KGCWXB_uc | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v3.mp4`, `OUTPUT/bmw-m5-edit-v7.mp4` (wide driving shots, regraded dark/grey) |
 | `bmw-m5-g90-sound-autowizja.webm` | BMW M5 G90 sound, cold start, exhaust sound, revs, launch control, burnout (audio) | Autowizja | https://www.youtube.com/watch?v=MPtRoT3vD8k | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v7.mp4` (engine start/rev/launch excerpts under the music) |
-| `bmw-m5-touring-official.mp4` | THE NEW BMW M5 TOURING – Zwei Welten. Ein Statement. | BMW Deutschland | https://www.youtube.com/watch?v=t0fXKuHQb2Q | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v3.mp4` |
+| `bmw-m5-touring-official.mp4` | THE NEW BMW M5 TOURING - Zwei Welten. Ein Statement. | BMW Deutschland | https://www.youtube.com/watch?v=t0fXKuHQb2Q | Creative Commons Attribution (CC BY) | `OUTPUT/bmw-m5-edit-v3.mp4` |
 
 | `nissan-gtr-r35-kaspeer.mp4` | Nissan GTR R35 - 4K (night film) | Kaspeer | https://www.youtube.com/watch?v=lRA3J5djzfM | Creative Commons Attribution (CC BY) | `OUTPUT/nissan-gtr-r35-edit.mp4` (all footage) |
 | `nissan-gtr-r35-armytrix-cold.webm` | Nissan GTR R35 w/ ARMYTRIX Full Titanium Exhaust System \| Cold Start (audio) | ARMYTRIX OFFICIAL SECOND CHANNEL | https://www.youtube.com/watch?v=2N4ZH_Rukhk | Creative Commons Attribution (CC BY) | `OUTPUT/nissan-gtr-r35-edit.mp4` (engine cold start + revs) |
@@ -16,7 +16,7 @@ All clips in this folder are Creative Commons Attribution ("reuse allowed") vide
 
 ## Nissan GT-R R35 edit
 
-`runs/gtr-edit/`: Kaspeer night film re-prepped to 9:16 (`footage-src/kaspeer-9x16.mp4`, clean range 1.8–29.84 s, letterbox kept), 63 beat-locked shots (9 intro + 53 drop, one per beat + end card), 30 fps, 30.73 s. Engine audio from ARMYTRIX cold start/revs + Alfisti J revs compilation (CC BY). Effect budget minimal (accent sweep 1×, leaks 2×, flares 2×, glitch 2×, collage 1×); no credits on screen. Credits in `runs/gtr-edit/SOURCES.md` and the delivery message.
+`runs/gtr-edit/`: Kaspeer night film re-prepped to 9:16 (`footage-src/kaspeer-9x16.mp4`, clean range 1.8-29.84 s, letterbox kept), 63 beat-locked shots (9 intro + 53 drop, one per beat + end card), 30 fps, 30.73 s. Engine audio from ARMYTRIX cold start/revs + Alfisti J revs compilation (CC BY). Effect budget minimal (accent sweep 1×, leaks 2×, flares 2×, glitch 2×, collage 1×); no credits on screen. Credits in `runs/gtr-edit/SOURCES.md` and the delivery message.
 
 ## v4
 
@@ -26,11 +26,11 @@ All clips in this folder are Creative Commons Attribution ("reuse allowed") vide
 
 Same licensed footage (`runs/m5-edit-v5/footage-src/off-9x16.mp4`, copied from the v4 9:16 reframe), re-cut into **49 shots** in `runs/m5-edit-v5/edl.json` with per-shot speed changes (slow-motion 0.5× interpolated, fast 1.5×), stronger grade, and dense Open Edit layers: moving 3D M5 logo, glass-shatter bursts, radial wireframe tunnel, M-stripe ribbons, red/orange light leaks, lens flares, wheel mini-montage with rising red glow, an X-ray 3D car moment, photo-grid collage, glitch/RGB slices and 3D end card. Every shot was checked for faces/hands; source ranges that contained people were replaced or trimmed. The tunnel/disclaimer shots still use the black bottom matte.
 
-Attribution for v5 is on screen in the end card ("FOOTAGE: BMW DEUTSCHLAND (CC BY) // 3D MODEL: RESIN (CC BY) // MUSIC: AKKIEMI — TRUTH YANDERE^^ (SPEED UP)") and in `runs/m5-edit-v5/SOURCES.md`. Attribution for v4 is in `runs/m5-edit-v4/SOURCES.md`; v3 in `runs/m5-edit-v3/SOURCES.md`.
+Attribution for v5 is on screen in the end card ("FOOTAGE: BMW DEUTSCHLAND (CC BY) // 3D MODEL: RESIN (CC BY) // MUSIC: AKKIEMI - TRUTH YANDERE^^ (SPEED UP)") and in `runs/m5-edit-v5/SOURCES.md`. Attribution for v4 is in `runs/m5-edit-v4/SOURCES.md`; v3 in `runs/m5-edit-v3/SOURCES.md`.
 
 ## v8
 
-Same licensed footage/audio as v7. Isle-of-Man clip re-prepped sharper (`isle-hq-25.mp4`: lanczos upscale, light denoise/unsharp, square pixels, lighter grade) for the hook. 59 shots, 30 fps, 30.73 s: every drop beat has its own cut (49 drop shots, 0.32–0.36 s), except 15.80–17.52 s where one continuous forest-road driving shot keeps playing under an **exploded 3D M5 overlay** (`exploded.webm`) that pulses on every beat. Cold-start engine bed extended to 4.4 s so it covers all three opening driving shots. Minimal effect budget (stripe sweep 1×, leaks 2×, flares 2×, glitch 2×, collage 1×). No glass/wireframe/credits. Attribution in `runs/m5-edit-v8/SOURCES.md`, this file and the delivery message.
+Same licensed footage/audio as v7. Isle-of-Man clip re-prepped sharper (`isle-hq-25.mp4`: lanczos upscale, light denoise/unsharp, square pixels, lighter grade) for the hook. 59 shots, 30 fps, 30.73 s: every drop beat has its own cut (49 drop shots, 0.32-0.36 s), except 15.80-17.52 s where one continuous forest-road driving shot keeps playing under an **exploded 3D M5 overlay** (`exploded.webm`) that pulses on every beat. Cold-start engine bed extended to 4.4 s so it covers all three opening driving shots. Minimal effect budget (stripe sweep 1×, leaks 2×, flares 2×, glitch 2×, collage 1×). No glass/wireframe/credits. Attribution in `runs/m5-edit-v8/SOURCES.md`, this file and the delivery message.
 
 ## v7
 
