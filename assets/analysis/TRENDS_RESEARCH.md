@@ -49,3 +49,12 @@ Jenny - Instrumental (Studio Killers), Last Christmas (Wham!), I'm with You (Avr
 5. **Always re-check before each new edit** (tables change daily) and validate inside the car-edit niche on TikTok/YouTube (search recent edits / hashtags, look at the sound name they use). Charts show general TikTok, not specifically car edits.
 6. If the user does not name a song: propose 2-3 currently trending options checked online (with links/date) and ask. Do not assume phonk.
 7. For car edits, pick a currently trending/trend-adjacent track with a clear beat/build-up/drop (or a trending remix such as jedag jedug / slowed / beat edit) and cut the visual structure to that track's actual energy curve.
+
+## Update: 24 Dec 2026 (Porsche 911 GT3 RS edit)
+
+Sources: Tokchart worldwide/trending-songs and Germany song chart (updated 24 Dec 2026), Tokchart trending audios (updated 24 Dec 2026), YouTube car-edit niche search.
+
+- Holiday tracks still dominate the general charts: All I Want for Christmas Is You, Last Christmas, Mistletoe, Jingle Bell Rock, plus Santa's Christmas Jazz Party / Christmas by Axby among audios.
+- Non-holiday trending songs: Jenny - Instrumental (Studio Killers, #1 DE), I'm with You (Avril Lavigne, #3 DE), ULTI AGAD (Grizzy Bub, #4 WW), Sayangku, Cintaku, Manisku (DJ fidel, #2 WW), Housewife (Tate McRae, #5 DE), Back To The Start (BUNT., #9 DE), Coming Up Roses (Harry Styles, #10 DE), Alice (Gdee, #8 WW).
+- In the Porsche 911 GT3 RS edit niche, YouTube searches (24 Dec 2026) show phonk / dark phonk edits and "MY EYES" (Travis Scott) edits dominating recent results.
+- Options proposed to the user for the GT3 RS edit: (1) akkiemi - truth yandere^^ (speed Up) [proven reference track, user preference], (2) MY EYES - Travis Scott [used in current GT3 RS edits], (3) Back To The Start - BUNT. [trending dance, #9 DE]. The user picked akkiemi - truth yandere^^ (speed Up).
