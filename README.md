@@ -91,8 +91,8 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 
 - **Asked once, saved forever:** at the start of the first chat the agent checks for `watermark.json` in the project root. If it exists, the saved choice is used silently; only when it is missing does the agent ask **Should we use a Watermark?** (`Yes, my watermark should be ___.` / `No, dont use a watermark.`).
 - **Saved format:** `{"enabled": true, "handle": "name"}` renders `@name`; `{"enabled": false}` means no watermark. Both are remembered across chats; change the file (or ask the agent) to update it.
-- **Look:** inverted transparent text (white text over `mix-blend-mode: difference`, so the footage shows through inverted), bold sans-serif ~60 px, **bottom center** at `bottom: 150px`, persistent for the whole runtime. No background, box, border, glow or shadow.
-- **Implementation:** copy the snippet from [`assets/watermark/watermark.css`](assets/watermark/watermark.css) and [`assets/watermark/README.md`](assets/watermark/README.md). Render with the in-page `<video>` (not the `--footage` fast path, which breaks the difference blend).
+- **Look:** inverted transparent text (white text over `mix-blend-mode: difference`, so the footage shows through inverted), Bodoni Moda ExtraBold Didone serif ~86 px (exact handle case), **bottom center** at `bottom: 140px`, persistent for the whole runtime. No background, box, border, glow or shadow.
+- **Implementation:** copy the snippet from [`assets/watermark/watermark.css`](assets/watermark/watermark.css) (the font is embedded) and [`assets/watermark/README.md`](assets/watermark/README.md). Render with the in-page `<video>` (not the `--footage` fast path, which breaks the difference blend).
 
 ## Project structure
 

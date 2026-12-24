@@ -22,12 +22,14 @@ Only if the file is missing, ask with the question/poll tool as the first questi
   - `Yes, my watermark should be ___.`
   - `No, dont use a watermark.`
 
-## Look
+## Look (fixed signature style since 2026-12-24)
 
 - Inverted transparent text (the footage shows through the letters, inverted) - white text with `mix-blend-mode: difference`.
-- Bottom center of the 1080x1920 frame, `bottom: 150px`, bold sans-serif ~60 px, normal case.
+- Typeface: **Bodoni Moda ExtraBold** (Didone display serif like the "HAVANA" reference, high contrast, thin serifs), exact handle case as saved (no case transform, so digits such as `1` stay readable), a bit bolder and a bit bigger: `86 px`, `letter-spacing: 1px`, `line-height: 1`.
+- Bottom center of the 1080x1920 frame, `bottom: 140px`.
 - No background, box, border, glow, shadow or opacity; persistent for the whole runtime, same position on every shot.
 - Text is exactly `@<handle>` (one `@`).
+- The font (Bodoni Moda 800, latin + latin-ext woff2) is embedded as base64 in `watermark.css`, so that single file is all a run needs; the source woff2 files are kept in `fonts/` for reference.
 
 ## Use in an Open Edit page
 
