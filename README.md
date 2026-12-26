@@ -77,7 +77,9 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | The full rulebook the agent reads automatically: role, watermark startup check, output defaults, plan-before-rendering, music/beat rules, car + anime edit structures, effect budgets, audio rules, 3D/logo rules, banned gimmicks, 30 fps rendering acceleration, cleanup, QA checklist and required footer. |
 | `.agents/skills/open-edit`, `.claude/skills/open-edit` | The bundled **open-edit** skill: how to cut, reframe, render, mux audio, review and QA with the Open Edit CLI. |
+| `.agents/skills/editkit`, `.claude/skills/editkit` | The bundled **editkit** skill: 3D rendering, template edits, beat maps, project defaults (30 fps, 9:16, no glass) and the `editkit_project.py` bridge. |
 | [`tools/editkit/`](tools/editkit/) | Bundled **EditKit** 3D/template/beat toolkit: `kit.py` runner (doctor, templates, inspect, beats, plan, render), OpenGL 3D engine, optional clip mode, six templates + `ai-clean-sweep`, offline browser beat detection (`START.html`), examples, docs and the project integration guide [`AI_EDITING.md`](tools/editkit/AI_EDITING.md). |
+| [`tools/editkit_project.py`](tools/editkit_project.py) | Project bridge: `doctor`, `templates`, `beats` (convert our beat grids to EditKit maps), `render` (EditKit 30 fps 1080x1920 render -> glass auto-disabled -> Open Edit watermark page -> -14 LUFS `OUTPUT/` mp4). |
 | [`assets/analysis/`](assets/analysis/) | Reference analyses used for planning: `JAN_EDIT_ANALYSIS.md` (car edit benchmark), `ANIME_EDIT_ANALYSIS.md` (soft/emotional anime style, songs, beat grids, emotional toolkit), `TRENDS_RESEARCH.md` (music trend check). |
 | [`assets/watermark/`](assets/watermark/) | Ready inverted-watermark CSS (`watermark.css`) and usage/QA notes; the saved choice lives in `watermark.json` at the project root. |
 | `assets/clips`, `assets/models`, `assets/logos`, `assets/sounds`, `assets/samples`, `assets/song+music samples` | Local media folders with source/licence READMEs; binaries stay out of git. |
@@ -109,22 +111,24 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 **EditKit** is bundled in [`tools/editkit/`](tools/editkit/) and is the project's 3D renderer and template/beat toolkit. It runs fully locally: Python + moderngl/OpenGL for 3D, FFmpeg for audio/video, an offline browser beat detector in `tools/editkit/START.html`.
 
 ```bash
-# check environment (Python packages, ffmpeg, OpenGL renderer)
-python tools/editkit/kit.py doctor
-python tools/editkit/kit.py templates
+# check environment (auto-adds Open Edit FFmpeg; lists templates with glass flag)
+python tools/editkit_project.py doctor
+python tools/editkit_project.py templates
 
 # inspect a model and render a small proof first
 python tools/editkit/kit.py inspect --model assets/models/your-car.glb --output runs/<key>/editkit-inspect
-python tools/editkit/kit.py render --model assets/models/your-car.glb --template ai-clean-sweep \
-  --audio inputs/song.mp3 --duration 15 --size 360x640 --fps 30 --output runs/<key>/proof
+python tools/editkit_project.py render --job runs/<key>/job.json --key <key> --proof
 
-# final 9:16 30 fps render (project default; EditKit's own default 60 fps is overridden)
-python tools/editkit/kit.py render --config runs/<key>/job.json --fps 30 --size 1080x1920 --output runs/<key>/editkit-out
+# full project pipeline: EditKit render -> glass auto-disabled -> Open Edit watermark -> -14 LUFS OUTPUT
+python tools/editkit_project.py render --job runs/<key>/job.json --key <key> --out OUTPUT/<name>.mp4
 
-# beats only / clip mode
+# convert our beatgrid/list JSON into an EditKit beat map; beats only; clip mode
+python tools/editkit_project.py beats --input runs/<key>/music/beatgrid.json --output runs/<key>/music/beats.json --fps 30
 python tools/editkit/kit.py beats --audio inputs/song.mp3 --fps 30 --output runs/<key>/beats
 python tools/editkit/kit.py render --clip inputs/clip.mp4 --audio inputs/song.mp3 --template velocity --fps 30 --output runs/<key>/clip-out
 ```
+
+The bundled **editkit skill** (`.agents/skills/editkit`, `.claude/skills/editkit`) contains the full workflow. Note: EditKit/trimesh needs an uncompressed GLB/GLTF/OBJ/PLY/STL; the web-meshopt BMW M5 GLB in `assets/models/` cannot be loaded directly - export an uncompressed GLB for EditKit.
 
 | Template | Look | Notes for this project |
 | --- | --- | --- |
@@ -145,6 +149,7 @@ AI-Editing/
 ├─ AGENTS.md                    # The agent rulebook (read automatically)
 ├─ README.md
 ├─ tools/
+│  ├─ editkit_project.py        # Project bridge: doctor, templates, beats convert, 3D render + watermark + mux
 │  └─ editkit/                  # EditKit 3D/template/beat toolkit (kit.py, engine/, templates/, docs/, examples/)
 ├─ assets/
 │  ├─ analysis/                 # Reference analyses (JAN, ANIME, TRENDS)
@@ -213,7 +218,7 @@ JPEG capture keeps chroma at half resolution (small 4:2:0 loss, disclosed in del
 
 ## Media, licences & credits
 
-This repository contains **rules, analysis, skills, workflow and the EditKit toolkit**; no third-party footage/music binaries are committed, except EditKit's small bundled demo model and example previews under `tools/editkit/`. The bundled G63 demo model (`tools/editkit/eclipse/car.glb`, Ddiaz Design) is licensed **CC BY-NC-SA 4.0 - non-commercial use only**; replace it with your own or licensed model for other projects. Downloaded clips, music, models and samples are stored locally and stay git-ignored. When adding media, use Creative Commons / licensed / user-provided material, record title, author, URL and licence in the matching `assets/*/README.md`, and keep rights notes in `runs/<key>/SOURCES.md`. **Fan edits are for personal, non-commercial use**; all characters, footage, music and trademarks remain the property of their respective rights holders.
+This repository contains **rules, analysis, skills, workflow, the EditKit toolkit and bundled reference samples**: the reference TikToks in `assets/samples/` and the edit-music clips in `assets/song+music samples/` are committed for style/analysis reference (rights remain with their original creators; not relicensed by this repo), alongside EditKit's small bundled demo model and example previews under `tools/editkit/`. The bundled G63 demo model (`tools/editkit/eclipse/car.glb`, Ddiaz Design) is licensed **CC BY-NC-SA 4.0 - non-commercial use only**; replace it with your own or licensed model for other projects. Downloaded source clips, music, 3D models and rendered deliverables stay local and git-ignored. When adding new media, use Creative Commons / licensed / user-provided material, record title, author, URL and licence in the matching `assets/*/README.md`, and keep rights notes in `runs/<key>/SOURCES.md`. **Fan edits are for personal, non-commercial use**; all characters, footage, music and trademarks remain the property of their respective rights holders.
 
 ## Authors
 

@@ -44,7 +44,38 @@ If OpenGL is unavailable: beat analysis and clip mode still work; 3D rendering d
 
 Always pass `--fps 30` (or `"fps": 30` in the job JSON) unless the user explicitly wants 60 fps. EditKit's Windows/Linux docs use `python kit.py ...` from inside the kit folder; from the project root use `python tools/editkit/kit.py ...`.
 
-## Commands
+## Project bridge: `tools/editkit_project.py`
+
+The bridge script adds the project rules on top of `kit.py`:
+
+```bash
+# environment + template checks (auto-adds Open Edit's FFmpeg to PATH; flags glass_on_drop)
+python tools/editkit_project.py doctor
+python tools/editkit_project.py templates
+
+# convert our beatgrid / beat list JSON into an EditKit beat map (for "map": "beats.json")
+python tools/editkit_project.py beats --input runs/<key>/music/beatgrid.json --output runs/<key>/music/beats.json --fps 30
+
+# proof first (360x640, 3 s, 30 fps) -> runs/<key>/proof
+python tools/editkit_project.py render --job runs/<key>/job.json --key <key> --proof
+
+# full pipeline: EditKit render (30 fps, 1080x1920, glass auto-disabled) -> Open Edit watermark page -> -14 LUFS OUTPUT
+python tools/editkit_project.py render --job runs/<key>/job.json --key <key> --out OUTPUT/<name>.mp4
+```
+
+What `editkit_project.py render` does:
+
+1. Needs `watermark.json` (saved watermark); if `{"enabled": true, "handle": "..."}` it draws `@handle` with `assets/watermark/watermark.css` in a minimal Open Edit page playing the EditKit render as an in-page `<video>` (no `--footage`, so `mix-blend-mode: difference` works); if `{"enabled": false}` the page has no watermark.
+2. Forces the project defaults `--fps 30 --size 1080x1920` (override only with `--fps 60` when the user explicitly asks).
+3. Copies any template with `glass_on_drop: true` (eclipse) into `runs/<key>/templates/` with glass disabled, because glass break is banned in this project.
+4. Runs `kit.py render --config <job> ...` into `runs/<key>/editkit-out`, then renders the watermark page with installed Chrome + JPEG capture (retries once with `--workers 4` if a render stalls), then `openedit mux-audio` normalises the EditKit audio to -14 LUFS into `OUTPUT/`.
+5. Prints the final path, the EditKit render path and the watermark handle. Run `openedit review <out>` afterwards.
+
+The bundled skill `.agents/skills/editkit/SKILL.md` (copy in `.claude/skills/editkit/SKILL.md`) describes this workflow to the agent.
+
+Note: EditKit/trimesh loads uncompressed GLB/GLTF/OBJ/PLY/STL. The existing web-compressed BMW M5 model in `assets/models/bmw-m5-f90-2018.glb` uses meshopt compression and cannot be loaded by trimesh - export an uncompressed GLB for EditKit.
+
+## Raw EditKit commands
 
 ```bash
 # environment check and template list

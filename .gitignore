@@ -21,9 +21,7 @@ assets/logos/*
 assets/models/*
 !assets/models/README.md
 !assets/models/*.CREDITS.md
-assets/samples/
 assets/sounds/
-assets/song+music samples/
 
 # Binary media / 3D assets anywhere else
 *.mp4
@@ -44,6 +42,8 @@ assets/song+music samples/
 *.psd
 
 # Logs, temp files & OS noise
+__pycache__/
+*.pyc
 *.log
 *.tmp
 *.bak
@@ -62,3 +62,7 @@ tools/editkit/out/
 tools/editkit/.venv/
 tools/editkit/**/__pycache__/
 tools/editkit/**/*.pyc
+
+# Bundled reference samples (tracked in git)
+!assets/samples/**
+!assets/song+music samples/**
