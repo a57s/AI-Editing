@@ -58,3 +58,11 @@ Sources: Tokchart worldwide/trending-songs and Germany song chart (updated 24 De
 - Non-holiday trending songs: Jenny - Instrumental (Studio Killers, #1 DE), I'm with You (Avril Lavigne, #3 DE), ULTI AGAD (Grizzy Bub, #4 WW), Sayangku, Cintaku, Manisku (DJ fidel, #2 WW), Housewife (Tate McRae, #5 DE), Back To The Start (BUNT., #9 DE), Coming Up Roses (Harry Styles, #10 DE), Alice (Gdee, #8 WW).
 - In the Porsche 911 GT3 RS edit niche, YouTube searches (24 Dec 2026) show phonk / dark phonk edits and "MY EYES" (Travis Scott) edits dominating recent results.
 - Options proposed to the user for the GT3 RS edit: (1) akkiemi - truth yandere^^ (speed Up) [proven reference track, user preference], (2) MY EYES - Travis Scott [used in current GT3 RS edits], (3) Back To The Start - BUNT. [trending dance, #9 DE]. The user picked akkiemi - truth yandere^^ (speed Up).
+
+## Update: 26 Dec 2026 (orange cat edit)
+
+Sources: Tokchart worldwide/Germany song charts and trending audios (updated 26 Dec 2026), YouTube cat-edit / music search.
+
+- Holiday tracks still dominate worldwide and German charts (All I Want for Christmas Is You, Last Christmas, Mistletoe, Jingle Bell Rock, Christmas by Axby, etc.).
+- Non-holiday highlights: **Jenny (Instrumental) - Studio Killers = #1 trending TikTok song in Germany**; Be My Lover - La Bouche (#4 DE, dance); I'm with You - Avril Lavigne (#7 DE); Housewife - Tate McRae (#5 DE); ULTI AGAD - Grizzy Bub (#7 WW); Me Gan Gan - EF Moon (#5 WW); Sayangku, Cintaku, Manisku - DJ fidel (#6 WW); trending audios worldwide included Night Changes - One Direction (#8, +625k videos/day, rising 15 places) and LOVE YA! - HYUKOH (#10).
+- Options proposed for the orange cat edit: (1) Night Changes - One Direction [#8 audio WW, soft nostalgic], (2) Jenny (Instrumental) - Studio Killers [#1 song DE, playful synth-pop], (3) Be My Lover - La Bouche [#4 song DE, dance]. The user picked **Jenny (Instrumental) - Studio Killers** for a fast & punchy car-edit-style cat edit.
