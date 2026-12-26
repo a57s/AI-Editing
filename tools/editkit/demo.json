@@ -1,0 +1,10 @@
+{
+  "template": "eclipse",
+  "model": "eclipse/car.glb",
+  "fps": 60,
+  "size": "360x640",
+  "duration": 3,
+  "bpm": 120,
+  "drop": 1.5,
+  "output": "out/demo"
+}

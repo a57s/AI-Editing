@@ -1,0 +1,115 @@
+{
+  "name": "EditKit",
+  "version": "1.0",
+  "start": "AI_START.md",
+  "human_ui": "START.html",
+  "runner": "kit.py",
+  "config": [
+    "demo.json",
+    "project.json"
+  ],
+  "docs": [
+    "README.md",
+    "docs/MODELLE.md",
+    "docs/BEATS.md",
+    "docs/TEMPLATES.md",
+    "docs/SOURCES.md"
+  ],
+  "templates": [
+    "eclipse",
+    "velocity",
+    "assembly",
+    "noir",
+    "ink",
+    "polar"
+  ],
+  "template_path": "templates/{id}.json",
+  "preview_path": "examples/{id}.mp4",
+  "commands": [
+    "doctor",
+    "templates",
+    "inspect",
+    "beats",
+    "plan",
+    "render"
+  ],
+  "job_keys": [
+    "audio",
+    "model",
+    "clip",
+    "map",
+    "template",
+    "start",
+    "duration",
+    "fps",
+    "size",
+    "up",
+    "yaw",
+    "bpm",
+    "offset",
+    "drop",
+    "output"
+  ],
+  "visual_choice": [
+    "model",
+    "clip"
+  ],
+  "model_formats": [
+    "glb",
+    "gltf",
+    "obj",
+    "ply",
+    "stl"
+  ],
+  "default_model": "eclipse/car.glb",
+  "model_license": "CC BY-NC-SA 4.0",
+  "archived_project": "eclipse/README.md",
+  "timebase": "seconds relative to selection; zero-based frames; shot end excluded",
+  "output_defaults": {
+    "size": "1080x1920",
+    "fps": 60,
+    "format": "MP4",
+    "video": "H.264",
+    "audio": "AAC if supplied"
+  },
+  "artifacts": [
+    "render.mp4",
+    "preview.jpg",
+    "beats.json",
+    "beats.csv",
+    "timeline.json",
+    "template.json",
+    "probe.json",
+    "ffmpeg.json"
+  ],
+  "runtime": {
+    "analysis": [
+      "Python",
+      "FFmpeg",
+      "NumPy",
+      "SciPy"
+    ],
+    "clip_adds": [
+      "OpenCV",
+      "ffprobe"
+    ],
+    "model_adds": [
+      "Trimesh",
+      "Pillow",
+      "ModernGL",
+      "OpenGL 3.3 context"
+    ]
+  },
+  "text_only_fallback": "Return a job.json and the exact local command. Never claim to have rendered or measured without access.",
+  "text_input": "AI_TEXT_ONLY.txt",
+  "browser_analysis": {
+    "entry": "START.html#analyse",
+    "code": "engine/browser-beats.js",
+    "output": [
+      "beats.json",
+      "beats.csv"
+    ],
+    "timing": "whole file",
+    "audio": "local Web Audio API"
+  }
+}

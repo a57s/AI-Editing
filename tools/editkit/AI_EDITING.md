@@ -1,0 +1,108 @@
+# EditKit in AI-Editing
+
+EditKit is the project's **3D rendering and template edit toolkit** (`tools/editkit/`, Python + OpenGL). It renders 3D model edits from GLB/GLTF/OBJ/PLY/STL files, can retime/edit a video clip with six built-in looks, detects beats/tempo/drop from audio, and includes a local browser tool for beat detection (`START.html`).
+
+It is used together with Open Edit:
+
+- **EditKit** renders 3D model scenes/passes, template clips and beat maps.
+- **Open Edit** stays the main page/EDL renderer for footage edits, compositing EditKit passes, titles/effects and the mandatory inverted watermark (`watermark.json` + `assets/watermark/watermark.css`), plus `mux-audio` loudness normalisation (-14 LUFS) and final QA.
+
+The original kit documentation is in `README.md`, `AI_START.md`, `KIT.json`, `docs/MODELLE.md`, `docs/BEATS.md`, `docs/TEMPLATES.md`, `docs/SOURCES.md` (German).
+
+## Requirements and setup
+
+- Python 3.12+ (tested here with Python 3.13 on Windows).
+- FFmpeg and ffprobe on PATH (the Open Edit install under `%APPDATA%\veed-openedit\ffmpeg\bin` works).
+- Python packages: `python -m pip install -r tools/editkit/requirements.txt`
+  (numpy, scipy, opencv-python-headless, Pillow, trimesh, moderngl, glcontext).
+- 3D rendering needs an OpenGL 3.3 context. Check with:
+
+```bash
+python tools/editkit/kit.py doctor
+```
+
+Tested output on this machine (Windows, AMD Radeon integrated graphics):
+
+```text
+Python 3.13.14
+ffmpeg ... ffprobe ...
+numpy ... scipy ... cv2 ... trimesh ... moderngl ... PIL ...
+OpenGL AMD Radeon(TM) Graphics
+```
+
+If OpenGL is unavailable: beat analysis and clip mode still work; 3D rendering does not. Tell the user and offer the text-only fallback (`job.json` + command from `AI_START.md`) instead of claiming a render.
+
+## Project defaults (AI-Editing overrides EditKit defaults)
+
+| Setting | EditKit default | AI-Editing default |
+| --- | --- | --- |
+| Frame rate | 60 fps | **30 fps** (60 only if the user explicitly asks) |
+| Size | 1080x1920 | 1080x1920 |
+| Output folder | `out/` next to the kit | `runs/<key>/editkit-out/` or similar inside the run (git-ignored) |
+| Watermark | none added by EditKit | mandatory from `watermark.json` (`@handle`, inverted transparent, bottom center) added via Open Edit |
+| Glass break | `eclipse` template has `glass_on_drop: true` | **banned** by project rules - copy the template and set `"glass_on_drop": false`, or use a template without it |
+
+Always pass `--fps 30` (or `"fps": 30` in the job JSON) unless the user explicitly wants 60 fps. EditKit's Windows/Linux docs use `python kit.py ...` from inside the kit folder; from the project root use `python tools/editkit/kit.py ...`.
+
+## Commands
+
+```bash
+# environment check and template list
+python tools/editkit/kit.py doctor
+python tools/editkit/kit.py templates
+
+# inspect a model (mesh count, triangles, dimensions, materials)
+python tools/editkit/kit.py inspect --model assets/models/your-car.glb --output runs/<key>/editkit-inspect
+
+# beat map only (no video)
+python tools/editkit/kit.py beats --audio inputs/song.mp3 --fps 30 --duration 15 --output runs/<key>/beats
+
+# plan (timeline JSON, no render)
+python tools/editkit/kit.py plan --config runs/<key>/job.json --output runs/<key>/plan
+
+# proof first: small and short
+python tools/editkit/kit.py render --config runs/<key>/job.json --size 360x640 --duration 3 --fps 30 --output runs/<key>/proof
+
+# final 3D edit: 9:16, 30 fps
+python tools/editkit/kit.py render --config runs/<key>/job.json --output runs/<key>/editkit-out
+```
+
+CLI options override values from the job JSON. Paths inside a job JSON are relative to that JSON file. Use only one visual source per render (`model` or `clip`).
+
+Starter job: `tools/editkit/ai-editing-job.json` (fps 30, 1080x1920, `polar` template). Copy it into `runs/<key>/` and point `model`, `audio` and `output` at your files.
+
+## 3D model pipeline (car edits / 3D model moments)
+
+1. **Source a licensed model** (CC0 / CC BY / own model; log author, URL, licence in `assets/models/README.md` and the run's `SOURCES.md`). Save the GLB under `assets/models/` or copy it into the run.
+2. **Inspect it:** `kit.py inspect --model ...`; check up-axis/yaw. Fix orientation in the job with `"up": "Y|Z|X"` / `"yaw": <deg>`.
+3. **Pick a template:**
+   - `ai-clean-sweep` - added for this project: slow 50-degree hero sweeps, no glass break, no flash/lines/split/ink, low shake/roll, dissolve transition. Best for car-edit model inserts where the project motion rules apply (slow controlled 40-60 degree sweep, 3/4 view, no camera rush).
+   - `polar` - cool product shot, restrained glow.
+   - `velocity` - fast chase style; check against project rules (no camera rush for integrated model moments).
+   - `assembly` - first shot assembles separate part meshes (model needs multiple meshes); good for exploded/assembly moments.
+   - `noir` - black and white, slow arcs.
+   - `ink` - high-contrast red raster graphic.
+   - `eclipse` - red/ice-blue light ring; **contains `glass_on_drop: true`** (banned in this project) - copy to `runs/<key>/templates/` and set it to `false` before use.
+   Copy the template into the run, adjust `palette`, `room`, `shots` (yaw/pitch/zoom), `beats_per_shot` and `effects` (set fields to 0 to disable). Keep the project effect budget and motion rules.
+4. **Beat map/audio:** use `--audio` (EditKit analyzes the excerpt) or supply our existing beat grid with `--map runs/<key>/music/beats.json` (no `bpm`, `offset`, `drop`, `duration` in the job when `map` is used). For the standard car-edit track our detected librosa grid in `runs/<key>/music/beatgrid.json` remains authoritative; keep cuts beat-locked.
+5. **Proof first:** render `--size 360x640 --duration 3 --fps 30` and inspect `preview.jpg`, `timeline.json`, `probe.json`. Only then render the final 1080x1920 30 fps version.
+6. **Finish with Open Edit:** EditKit renders no watermark or on-screen text.
+   - For a full 3D edit: use the EditKit `render.mp4` as the video in a minimal stateless Open Edit page (`<video src="editkit-out/render.mp4">`), add the inverted watermark from `watermark.json` (`assets/watermark/watermark.css`), optionally the 3D model name/end card, render at 30 fps with installed Chrome + JPEG capture, then `openedit mux-audio` (or keep EditKit AAC and normalise with Open Edit) to -14 LUFS.
+   - For an integrated model overlay over live-action footage: render the 3D pass separately (dark/black stage, or a clean background suitable for `mix-blend-mode: screen`/`lighten` in the Open Edit page), composite it over the continuing driving clip in the Open Edit page with beat-synced pulses, and keep the model sweep slow and controlled as specified in `AGENTS.md`. Do not use `openedit render --footage` for pages with the difference-blend watermark.
+7. **QA:** probe the final MP4 (1080x1920, 30 fps), review dense frames, check the watermark on dark and bright shots, no credits on screen, no glass/wireframe/HUD/camera-rush, audio continuous and normalised, and log credits.
+
+## Clip mode and browser beat tool
+
+- Clip mode (`--clip inputs/clip.mp4 --audio ... --template velocity --fps 30`) applies camera moves, zooms, transitions and beat accents to one continuous clip; it is a quick template edit, not a replacement for the Open Edit multi-shot EDL workflow. Use it for tests or extra passes.
+- `START.html` works offline in a browser for previews and local beat detection (`START.html#analyse`, downloads `beats.json` / `beats.csv`). Use `--map beats.json` to import them.
+
+## Bundled demo assets and licences
+
+- `tools/editkit/eclipse/car.glb` is the G63 demo model by Ddiaz Design, licensed **CC BY-NC-SA 4.0 (non-commercial)**; its visual edit is also restricted to non-commercial use. It is only a demo/starter asset: do not use it in commercial edits, and replace it with your own or licensed model for other subjects. Credits go in `SOURCES.md`, `assets/models/README.md` and the delivery message, never on screen.
+- The six example previews in `tools/editkit/examples/` are part of the kit's documentation.
+- EditKit runs fully locally; no API keys or online services are required at render time.
+
+## Cleanup
+
+- `runs/editkit-*` / `runs/<key>/editkit-*` outputs are working files: keep the job JSON, template copy, final `render.mp4` when it is part of the latest run, `preview.jpg`, `beats.json`, `timeline.json`; delete temporary proofs/caches when done.
+- Never commit renders there; `tools/editkit/out/`, `tools/editkit/.venv/` and `__pycache__` are git-ignored.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EditKit / Vorlagen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c0f;color:#f5f5f7;font:15px/1.5 system-ui,sans-serif;--accent:#92ecde;--line:#303338}main{max-width:1180px;margin:auto;padding:20px 34px 60px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:18px}strong{font-size:21px;font-weight:850;letter-spacing:-.7px}b,a{color:var(--accent)}a{text-decoration:none}a:hover{text-decoration:underline}nav{gap:20px;font-size:13px}h1{font-size:clamp(34px,4vw,48px);letter-spacing:-2px;line-height:1.04;margin:32px 0 10px}p{color:#b4b8c2;margin:6px 0 18px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 12px}.looks{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;text-align:left}button.look{position:relative;padding:0;overflow:hidden;border:2px solid #252833;border-radius:12px;display:block;min-width:0;background:#15171d}.look[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.look video{width:100%;display:block;object-fit:cover;aspect-ratio:9/14;background:#20212a}.look span{display:block;padding:10px 12px;font-weight:650;font-size:15px}.look i{position:absolute;top:10px;right:9px;padding:3px 8px;border-radius:16px;background:#0a0d10c9;font:12px/1.4 monospace;color:#fff}.row{margin:13px 0 22px}.row p{margin:0}.row button{border:1px solid var(--line);border-radius:8px;font-size:13px;padding:7px 12px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--line);padding-top:20px}.fields{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}label{font-size:13px;color:#b8bfca;display:block}input,select{display:block;width:100%;padding:9px;background:#17191f;color:#f3f5f5;border:1px solid var(--line);border-radius:7px;margin-top:3px;font-size:14px}pre{padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:#16191d;font-size:13px;line-height:1.55;border:1px solid var(--line);color:#cdf6ed}code{color:#e0e6ea}.primary{background:var(--accent);border:0;border-radius:9px;padding:11px 16px;font-weight:700;color:#0c1a18}small{display:block;color:#a8adba;margin:12px 0}footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:#aaaebb}.hidden{display:none}#error{color:#ffb29f}#desc{font-size:14px}
+@media(max-width:850px){.looks{grid-template-columns:repeat(3,1fr)}.lower{grid-template-columns:1fr;gap:16px}main{padding:16px}.look span{font-size:13px;padding:8px}.look video{aspect-ratio:9/12}nav{gap:12px}h1{margin-top:24px}}
+.beats{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+.beats input{max-width:435px}.beats input::file-selector-button{border:0;background:#303842;color:white;border-radius:6px;padding:6px 12px;margin-right:12px;cursor:pointer}
+#report{font-weight:650;font-size:16px;margin:16px 0;color:var(--accent)}
+#wave{width:100%;height:104px;display:block;border-radius:9px}
+.beats .row{justify-content:flex-start}.beats .row button{background:#242b33}
+.fields>*,.lower>*{min-width:0}button:disabled{opacity:.5}
+</style></head>
+<body><main>
+<header><strong>EditKit <b>⁄</b> 01</strong><nav><a href="README.md">Installation</a><a href="docs/MODELLE.md">3D-Modelle</a><a href="#analyse">Beat-Erkennung</a><a href="AI_START.md">Für KI</a></nav></header>
+<h1>Wähle deinen Look</h1><p>Die Auswahl spielt eine kurze, stumme Vorschau ab. Alle Beispiele liegen lokal im Paket.</p>
+<div class="looks" id="looks"></div>
+<div class="row"><p id="desc" aria-live="polite"></p><button id="pause">Vorschau pausieren</button></div>
+<div class="lower">
+<section><h2>Projekt einstellen</h2>
+<div class="fields">
+<label>Bildquelle<select id="source"><option value="car">G63 aus dem Paket</option><option value="model">Eigenes 3D-Modell</option><option value="clip">Eigener Videoclip</option></select></label>
+<label>Auflösung<select id="size"><option>360x640</option><option>720x1280</option><option>1080x1920</option><option>1080x1080</option><option>1920x1080</option></select></label>
+<label id="assetbox" class="hidden">Dateiname in inputs/<input id="asset" value="model.glb"></label>
+<label>Ton<select id="sound"><option value="no">Stumm testen</option><option value="yes">Eigene Datei</option></select></label>
+<label class="hidden" id="musicbox">Dateiname in inputs/<input id="music" value="song.mp3"></label>
+<label>Bildrate<select id="fps"><option>60</option><option>30</option><option>24</option></select></label>
+<label>Dauer in Sekunden<input type="number" step=".1" min=".25" id="duration" value="3"></label>
+<label>Drop in Sekunden<input id="drop" type="number" min="0" step=".01" placeholder="Automatisch"></label>
+</div><small id="hint"></small>
+</section>
+<section><h2>Konfiguration übernehmen</h2><p>Lege eigene Dateien in <code>inputs/</code> und die heruntergeladene <code>job.json</code> neben <code>kit.py</code>. Starte nach der Installation diesen Befehl im Projektordner.</p>
+<pre id="cmd">python kit.py render --config job.json</pre>
+<button id="save" class="primary">job.json speichern</button>
+<small id="error" role="status"></small>
+<details><summary>JSON ansehen</summary><pre id="json"></pre></details>
+<small>Der Browser erstellt die Konfiguration. Python und FFmpeg erzeugen die MP4. Der Clip-Modus braucht kein OpenGL.</small>
+</section></div>
+<section class="beats" id="analyse"><h2>Beat-Erkennung</h2>
+<p>Wähle einen Song für eine lokale Analyse der ganzen Datei. Die Audiodaten bleiben auf deinem Gerät. <a href="docs/BEATS.md">Anleitung</a></p>
+<label>Audiodatei oder Video<input type="file" id="audiofile" accept="audio/*,video/*"></label>
+<div id="report" role="status"></div>
+<div id="analysisPanel" hidden>
+<canvas id="wave" width="1600" height="144" aria-label="Wellenform mit Beatmarken und möglichem Drop"></canvas>
+<small>Türkis markiert passende Impulse, Grau das ergänzte Raster und Orange den vermuteten Drop. Schätzwerte bitte prüfen.</small>
+<div class="row"><button id="beatjson">beats.json speichern</button><button id="beatcsv">beats.csv speichern</button></div>
+<p>Lege die Beatmap neben <code>kit.py</code> und die Tondatei in <code>inputs/</code>. Passe <code>song.mp3</code> im Befehl an den Dateinamen an. Der Befehl übernimmt die ganze Beatmap für die gewählte Vorlage und das Beispielmodell. Die Jobdatei oben bleibt unabhängig.</p>
+<pre id="mapcmd"></pre></div></section>
+<footer>Die G63 von Ddiaz Design und ihre visuelle Bearbeitung sind nur für nichtkommerzielle Nutzung unter CC BY-NC-SA 4.0 vorgesehen. <a href="docs/SOURCES.md">Quellen und Rechte</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const styles=[['eclipse','Eclipse','Roter Lichtring und Glasbruch beim Drop im 3D-Modus.'],['velocity','Velocity','Schnelle Wischblenden, Tunnellicht und kräftige Kamerastöße.'],['assembly','Assembly','Die Teile eines mehrteiligen Modells setzen sich zusammen.'],['noir','Noir','Schwarz-Weiß, lange Kamerabögen und sanfte Blenden.'],['ink','Ink','Grafischer Kontrast, rote Flächen und schräge Bildwechsel.'],['polar','Polar','Kühles Licht für ruhige Produktaufnahmen.']];
+let active=0,stopped=false,job=null;
+styles.forEach(([id,title],i)=>{
+ const btn=document.createElement('button');btn.className='look';btn.innerHTML='<video muted playsinline loop preload="none" poster="examples/'+id+'.jpg" src="examples/'+id+'.mp4"></video><i>0'+(i+1)+'</i><span>'+title+'</span>';
+ btn.onclick=()=>{active=i;stopped=false;show()};$('looks').appendChild(btn);
+});
+function show(){
+ document.querySelectorAll('.look').forEach((btn,i)=>{
+ const v=btn.firstChild;btn.setAttribute('aria-pressed',String(i===active));
+ if(active===i&&!stopped)v.play().catch(()=>{});else v.pause();
+ });$('desc').textContent=styles[active][2];$('pause').textContent=stopped?'Vorschau abspielen':'Vorschau pausieren';update();
+}
+function update(){
+ $('mapcmd').textContent='python kit.py render --audio "inputs/song.mp3" --map beats.json --template '+styles[active][0]+' --fps '+$('fps').value+' --size '+$('size').value;
+
+ const s=$('source').value,a=$('sound').value==='yes';
+ $('assetbox').classList.toggle('hidden',s==='car');$('musicbox').classList.toggle('hidden',!a);
+ $('hint').textContent=(a?'Der Takt wird aus der Tonspur ermittelt.':'Stummer Test bei 120 BPM. Für Glasbruch einen Drop wählen.')+(s==='clip'?' Der Clip wird mittig zugeschnitten und bei Bedarf wiederholt. 3D-Effekte entfallen.':'');
+ const j={template:styles[active][0],size:$('size').value,fps:Number($('fps').value),duration:Number($('duration').value),output:'out/'+styles[active][0]};
+ try{
+ const filename=id=>{let v=$(id).value.trim();if(!v||v.includes('/')||v.includes('\\')||v.includes(':')||v==='..'||v==='.')throw Error('Bitte nur den Dateinamen eintragen.');return 'inputs/'+v};
+ if(s!=='car')j[s]=filename('asset');else j.model='eclipse/car.glb';if(a)j.audio=filename('music');
+ if(j.duration<.25)throw Error('Wähle eine Dauer ab 0,25 Sekunden.');
+ if($('drop').value!==''){j.drop=Number($('drop').value);if(j.drop<0||j.drop>=j.duration)throw Error('Der Drop muss im gewählten Ausschnitt liegen.')}
+ job=JSON.stringify(j,null,2);$('json').textContent=job;$('error').textContent='';$('save').disabled=false;
+ }catch(e){job=null;$('save').disabled=true;$('json').textContent='';$('error').textContent=e.message}
+}
+$('pause').onclick=()=>{stopped=!stopped;show()};
+$('source').onchange=()=>{$('asset').value=$('source').value==='clip'?'clip.mp4':'model.glb';update()};
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',update));
+$('save').onclick=()=>{if(!job)return;let a=document.createElement('a');let url=URL.createObjectURL(new Blob([job],{type:'application/json'}));a.href=url;a.download='job.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+show()
+</script><script src="engine/browser-beats.js"></script></body></html>

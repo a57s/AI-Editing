@@ -1,0 +1,75 @@
+{
+  "id": "noir",
+  "name": "Noir",
+  "description": "Schwarz-Weiß, lange Kamerabögen und weiche Überblendungen.",
+  "room": [
+    0,
+    3
+  ],
+  "palette": [
+    "#a8b7c9",
+    "#ddddff"
+  ],
+  "beats_per_shot": [
+    4,
+    4,
+    2
+  ],
+  "transition": "dissolve",
+  "effects": {
+    "punch": 0.024,
+    "shake": 0.001,
+    "roll": 2,
+    "glow": 0.25,
+    "split": 0,
+    "flash": 0,
+    "lines": 0,
+    "ink": 0,
+    "mono": 1
+  },
+  "assemble_first": false,
+  "shots": [
+    {
+      "yaw": [
+        -56,
+        16
+      ],
+      "pitch": [
+        12,
+        6
+      ],
+      "zoom": [
+        0.86,
+        1.01
+      ]
+    },
+    {
+      "yaw": [
+        149,
+        205
+      ],
+      "pitch": [
+        4,
+        11
+      ],
+      "zoom": [
+        0.95,
+        1.03
+      ]
+    },
+    {
+      "yaw": [
+        86,
+        114
+      ],
+      "pitch": [
+        10,
+        7
+      ],
+      "zoom": [
+        1.04,
+        0.99
+      ]
+    }
+  ]
+}

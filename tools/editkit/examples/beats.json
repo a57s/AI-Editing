@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "duration_sec": 8.0,
+  "fps": 60,
+  "frames": 480,
+  "bpm": 120.0,
+  "tempo_source": "estimate",
+  "match_ratio": 1.0,
+  "beats": [
+    {
+      "index": 0,
+      "seconds": 0.19,
+      "frame": 11,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 1,
+      "seconds": 0.69,
+      "frame": 41,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 2,
+      "seconds": 1.19,
+      "frame": 71,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 3,
+      "seconds": 1.69,
+      "frame": 101,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 4,
+      "seconds": 2.19,
+      "frame": 131,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 5,
+      "seconds": 2.69,
+      "frame": 161,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 6,
+      "seconds": 3.19,
+      "frame": 191,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 7,
+      "seconds": 3.69,
+      "frame": 221,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 8,
+      "seconds": 4.19,
+      "frame": 251,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 9,
+      "seconds": 4.69,
+      "frame": 281,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 10,
+      "seconds": 5.19,
+      "frame": 311,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 11,
+      "seconds": 5.69,
+      "frame": 341,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 12,
+      "seconds": 6.19,
+      "frame": 371,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 13,
+      "seconds": 6.69,
+      "frame": 401,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 14,
+      "seconds": 7.19,
+      "frame": 431,
+      "strength": 1.0,
+      "matched": true
+    },
+    {
+      "index": 15,
+      "seconds": 7.69,
+      "frame": 461,
+      "strength": 1.0,
+      "matched": true
+    }
+  ],
+  "attacks": [
+    {
+      "seconds": 0.19,
+      "frame": 11,
+      "strength": 1.0
+    },
+    {
+      "seconds": 0.69,
+      "frame": 41,
+      "strength": 1.0
+    },
+    {
+      "seconds": 1.19,
+      "frame": 71,
+      "strength": 1.0
+    },
+    {
+      "seconds": 1.69,
+      "frame": 101,
+      "strength": 1.0
+    },
+    {
+      "seconds": 2.19,
+      "frame": 131,
+      "strength": 1.0
+    },
+    {
+      "seconds": 2.69,
+      "frame": 161,
+      "strength": 1.0
+    },
+    {
+      "seconds": 3.19,
+      "frame": 191,
+      "strength": 1.0
+    },
+    {
+      "seconds": 3.69,
+      "frame": 221,
+      "strength": 1.0
+    },
+    {
+      "seconds": 4.19,
+      "frame": 251,
+      "strength": 1.0
+    },
+    {
+      "seconds": 4.69,
+      "frame": 281,
+      "strength": 1.0
+    },
+    {
+      "seconds": 5.19,
+      "frame": 311,
+      "strength": 1.0
+    },
+    {
+      "seconds": 5.69,
+      "frame": 341,
+      "strength": 1.0
+    },
+    {
+      "seconds": 6.19,
+      "frame": 371,
+      "strength": 1.0
+    },
+    {
+      "seconds": 6.69,
+      "frame": 401,
+      "strength": 1.0
+    },
+    {
+      "seconds": 7.19,
+      "frame": 431,
+      "strength": 1.0
+    },
+    {
+      "seconds": 7.69,
+      "frame": 461,
+      "strength": 1.0
+    }
+  ],
+  "drop": null
+}

@@ -1,0 +1,91 @@
+{
+  "id": "eclipse",
+  "name": "Eclipse",
+  "description": "Roter Lichtring, eisblauer Gegenschuss und Glasbruch am Drop.",
+  "room": [
+    1,
+    3
+  ],
+  "palette": [
+    "#ff240c",
+    "#91caff"
+  ],
+  "beats_per_shot": [
+    2,
+    1,
+    1,
+    2
+  ],
+  "transition": "iris",
+  "effects": {
+    "punch": 0.14,
+    "shake": 0.026,
+    "roll": 10,
+    "glow": 0.64,
+    "split": 0.012,
+    "flash": 0.17,
+    "lines": 0.48,
+    "ink": 0,
+    "mono": 0
+  },
+  "glass_on_drop": true,
+  "assemble_first": false,
+  "shots": [
+    {
+      "yaw": [
+        -39,
+        8
+      ],
+      "pitch": [
+        7,
+        3
+      ],
+      "zoom": [
+        0.9,
+        1.08
+      ]
+    },
+    {
+      "yaw": [
+        9,
+        56
+      ],
+      "pitch": [
+        4,
+        16
+      ],
+      "zoom": [
+        1.1,
+        1.02
+      ]
+    },
+    {
+      "yaw": [
+        163,
+        212
+      ],
+      "pitch": [
+        15,
+        4
+      ],
+      "zoom": [
+        1.03,
+        1.1
+      ]
+    },
+    {
+      "yaw": [
+        -96,
+        -12
+      ],
+      "pitch": [
+        24,
+        5
+      ],
+      "zoom": [
+        0.88,
+        1.06
+      ]
+    }
+  ]
+}

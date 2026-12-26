@@ -1,11 +1,13 @@
 <div align="center">
   <img src="assets/branding/logo.svg" width="128" height="128" alt="AI-Editing logo" />
   <h1>AI-Editing</h1>
-  <p><strong>The open agent playbook for beat-synced car edits and soft, emotional anime edits.</strong></p>
+  <p><strong>The open agent playbook for beat-synced car edits, soft emotional anime edits and 3D model edits.</strong></p>
   <p>Rules, references, skills and a proven planning + rendering workflow that turn an AI coding agent into a short-form video editor.</p>
 
   ![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square)
+  ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
   [![npm](https://img.shields.io/badge/npm-%40veedstudio%2Fopenedit--cli-CB3837?style=flat-square&logo=npm)](https://www.npmjs.com/package/@veedstudio/openedit-cli)
+  ![EditKit 3D](https://img.shields.io/badge/3D-EditKit%20%7C%20OpenGL-FF6B35?style=flat-square)
   ![OpenCode Desktop](https://img.shields.io/badge/OpenCode-Desktop-6E56CF?style=flat-square)
   [![Model](https://img.shields.io/badge/Model-DeepSeek%20V4.1%20Flash%20(free)-0A66C2?style=flat-square)](https://tokenharbor.ai/dashboard)
   ![Effort](https://img.shields.io/badge/Effort-Max-FF6B35?style=flat-square)
@@ -21,6 +23,7 @@
 
 - **Car edits** - cinematic night/road footage, real engine audio, beat-locked cuts on every drop beat, minimal non-repetitive effects, 3D wordmarks, optional exploded 3D model over a continuing driving shot, 30 fps, 9:16.
 - **Anime edits** - soft, emotional edits: direct anime scenes + restyled character cutouts (outfit/pose variants), slowed/remix/love-story music, cutout intro → vocal-entry drop → expression montage → hero hold with title, bloom/pastel/sunset colour arcs, minimal text (or kinetic lyrics when requested).
+- **3D model edits and 3D render passes** - rendered locally with the bundled **EditKit** toolkit (`tools/editkit/`, Python + OpenGL): GLB/GLTF/OBJ/PLY/STL models, six built-in templates plus the project's `ai-clean-sweep`, beat detection, clip mode and an offline browser beat tool. 3D passes are composited/finished in Open Edit with the saved watermark and normalised audio.
 - **Saved watermark** - on the first chat the agent asks once whether to add a watermark; the answer is saved in `watermark.json` and applied to every later edit as inverted transparent `@handle` text, bottom center (or no watermark if declined).
 - **A disciplined workflow** - plan first and self-review before building, lock cuts to the real beat grid, render with an accelerated 30 fps pipeline, QA with dense frames and `openedit review`, clean up temp files, document sources and licences.
 
@@ -46,6 +49,10 @@ Make an edit for the Nissan GT-R R35
 Make a soft anime edit of Marin Kitagawa from My Dress-Up Darling
 ```
 
+```text
+Render a 3D edit from this GLB model and song with EditKit
+```
+
 Starting a **new chat with this folder as the project folder** is what loads the project rules and the bundled `open-edit` skill (`.agents/skills/open-edit`, `.claude/skills/open-edit`) - without it, the agent does not get these capabilities.
 
 On the first chat (when no `watermark.json` exists yet), the agent also asks **Should we use a Watermark?** with the options **Yes, my watermark should be ___.** and **No, dont use a watermark.** The answer is saved to `watermark.json` in this folder, so later chats reuse it without asking again.
@@ -56,11 +63,13 @@ On the first chat (when no `watermark.json` exists yet), the agent also asks **S
 git clone https://github.com/a57s/AI-Editing.git
 cd AI-Editing
 npm install
+python -m pip install -r tools/editkit/requirements.txt
+python tools/editkit/kit.py doctor
 ```
 
-Requirements: **Node.js 18+**, npm, and the OpenCode desktop app (or another agent that reads `AGENTS.md`). The Open Edit CLI (`@veedstudio/openedit-cli` 0.11.2) is installed via `npm install`; ffmpeg/Chrome are prepared by Open Edit on first use.
+Requirements: **Node.js 18+**, **Python 3.12+** (for EditKit), npm, and the OpenCode desktop app (or another agent that reads `AGENTS.md`). The Open Edit CLI (`@veedstudio/openedit-cli` 0.11.2) is installed via `npm install`; ffmpeg/Chrome are prepared by Open Edit on first use (EditKit uses the same FFmpeg, or a system ffmpeg/ffprobe on PATH). EditKit 3D rendering needs an OpenGL 3.3 context; `kit.py doctor` reports the renderer (tested on Windows 11 with Python 3.13 and AMD Radeon integrated graphics). If OpenGL is missing, beat analysis and clip mode still work.
 
-Media files (clips, models, music, references, renders) are **git-ignored** - the repo ships the rules, analysis, skills and workflow; you bring or download licensed footage locally into `assets/` as described in [`assets/clips/README.md`](assets/clips/README.md) and `AGENTS.md`.
+Media files (clips, models, music, references, renders) are **git-ignored** - the repo ships the rules, analysis, skills, workflow and the EditKit toolkit (including its small demo model and example previews); you bring or download licensed footage/models locally into `assets/` as described in [`assets/clips/README.md`](assets/clips/README.md), [`tools/editkit/AI_EDITING.md`](tools/editkit/AI_EDITING.md) and `AGENTS.md`.
 
 ## How the AI gets the capability
 
@@ -68,6 +77,7 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | The full rulebook the agent reads automatically: role, watermark startup check, output defaults, plan-before-rendering, music/beat rules, car + anime edit structures, effect budgets, audio rules, 3D/logo rules, banned gimmicks, 30 fps rendering acceleration, cleanup, QA checklist and required footer. |
 | `.agents/skills/open-edit`, `.claude/skills/open-edit` | The bundled **open-edit** skill: how to cut, reframe, render, mux audio, review and QA with the Open Edit CLI. |
+| [`tools/editkit/`](tools/editkit/) | Bundled **EditKit** 3D/template/beat toolkit: `kit.py` runner (doctor, templates, inspect, beats, plan, render), OpenGL 3D engine, optional clip mode, six templates + `ai-clean-sweep`, offline browser beat detection (`START.html`), examples, docs and the project integration guide [`AI_EDITING.md`](tools/editkit/AI_EDITING.md). |
 | [`assets/analysis/`](assets/analysis/) | Reference analyses used for planning: `JAN_EDIT_ANALYSIS.md` (car edit benchmark), `ANIME_EDIT_ANALYSIS.md` (soft/emotional anime style, songs, beat grids, emotional toolkit), `TRENDS_RESEARCH.md` (music trend check). |
 | [`assets/watermark/`](assets/watermark/) | Ready inverted-watermark CSS (`watermark.css`) and usage/QA notes; the saved choice lives in `watermark.json` at the project root. |
 | `assets/clips`, `assets/models`, `assets/logos`, `assets/sounds`, `assets/samples`, `assets/song+music samples` | Local media folders with source/licence READMEs; binaries stay out of git. |
@@ -75,17 +85,17 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 
 ## Edit styles
 
-| | **Car edits** | **Anime edits (soft / emotional)** |
-| --- | --- | --- |
-| Length | ~30 s | 14-18 s |
-| Music | Real popular phonk/edit track on request; beat grid via librosa; every drop beat cut | Slowed / remix / love-story / pop track; **visual high = vocal entry** |
-| Footage | Licensed/CC cinematic car footage at highest resolution; hook shows the car accelerating; gas/launch moment on the drop | Direct anime scenes + AI/digitally restyled character cutouts (outfit/pose variants) |
-| Structure | Hook → build → pre-drop logo → gas launch on drop → every-beat cuts (optional integrated exploded 3D model) → end card | Quiet build-up/cutout intro → vocal-entry drop (bloom burst, brighter palette) → expression montage → hero hold + title → fade |
-| Look | Dark high-contrast, cool shadows, red/blue accents, minimal non-repetitive effects | Pastel/blue-hour/sunset, bloom, light leaks, bokeh/particles/rain, soft transitions, colour arc as feeling |
-| Text | Model/logo + tiny end title; **no credits on screen** | None/minimal; optional giant white kinetic lyrics; **no credits on screen** |
-| Watermark | Saved inverted transparent `@handle`, bottom center (or none) | Saved inverted transparent `@handle`, bottom center (or none) |
-| Audio | Real engine/launch/voice audio continuing under the picture + SFX, −14 LUFS | Song/vocals dominant + gentle SFX, −14 LUFS |
-| Output | 1080×1920, 30 fps, H.264 + AAC `.mp4` | 1080×1920, 30 fps, H.264 + AAC `.mp4` |
+| | **Car edits** | **Anime edits (soft / emotional)** | **3D model edits (EditKit)** |
+| --- | --- | --- | --- |
+| Length | ~30 s | 14-18 s | 2-15 s per render/pass |
+| Music | Real popular phonk/edit track on request; beat grid via librosa; every drop beat cut | Slowed / remix / love-story / pop track; **visual high = vocal entry** | Supplied song/audio analysed by EditKit (or our existing beat map); no synth placeholder |
+| Material | Licensed/CC cinematic car footage at highest resolution; hook shows the car accelerating; gas/launch moment on the drop | Direct anime scenes + AI/digitally restyled character cutouts (outfit/pose variants) | Licensed GLB/GLTF/OBJ/PLY/STL model (own / CC0 / CC BY), optional licensed clip in clip mode |
+| Structure | Hook → build → pre-drop logo → gas launch on drop → every-beat cuts (optional integrated exploded 3D model) → end card | Quiet build-up/cutout intro → vocal-entry drop (bloom burst, brighter palette) → expression montage → hero hold + title → fade | Beat-synced camera sweeps/shots from a template (`ai-clean-sweep`, `polar`, `velocity`, `assembly`, `noir`, `ink`; `eclipse` only with glass disabled), proof then final |
+| Look | Dark high-contrast, cool shadows, red/blue accents, minimal non-repetitive effects | Pastel/blue-hour/sunset, bloom, light leaks, bokeh/particles/rain, soft transitions, colour arc as feeling | Lit 3D stage, floor reflection, glow, slow controlled hero sweep; no glass shatter/camera rush |
+| Text | Model/logo + tiny end title; **no credits on screen** | None/minimal; optional giant white kinetic lyrics; **no credits on screen** | None in EditKit render; watermark/model title added via Open Edit; **no credits on screen** |
+| Watermark | Saved inverted transparent `@handle`, bottom center (or none) | Saved inverted transparent `@handle`, bottom center (or none) | Added via Open Edit page (`watermark.json` + `watermark.css`) |
+| Audio | Real engine/launch/voice audio continuing under the picture + SFX, −14 LUFS | Song/vocals dominant + gentle SFX, −14 LUFS | EditKit AAC output or Open Edit mux-audio, −14 LUFS |
+| Output | 1080×1920, 30 fps, H.264 + AAC `.mp4` | 1080×1920, 30 fps, H.264 + AAC `.mp4` | 1080×1920, **30 fps** (EditKit default 60 is overridden unless requested) |
 
 ## Watermark
 
@@ -94,12 +104,48 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 - **Look:** inverted transparent text (white text over `mix-blend-mode: difference`, so the footage shows through inverted), Bodoni Moda ExtraBold Didone serif ~86 px (exact handle case), **bottom center** at `bottom: 140px`, persistent for the whole runtime. No background, box, border, glow or shadow.
 - **Implementation:** copy the snippet from [`assets/watermark/watermark.css`](assets/watermark/watermark.css) (the font is embedded) and [`assets/watermark/README.md`](assets/watermark/README.md). Render with the in-page `<video>` (not the `--footage` fast path, which breaks the difference blend).
 
+## 3D rendering with EditKit
+
+**EditKit** is bundled in [`tools/editkit/`](tools/editkit/) and is the project's 3D renderer and template/beat toolkit. It runs fully locally: Python + moderngl/OpenGL for 3D, FFmpeg for audio/video, an offline browser beat detector in `tools/editkit/START.html`.
+
+```bash
+# check environment (Python packages, ffmpeg, OpenGL renderer)
+python tools/editkit/kit.py doctor
+python tools/editkit/kit.py templates
+
+# inspect a model and render a small proof first
+python tools/editkit/kit.py inspect --model assets/models/your-car.glb --output runs/<key>/editkit-inspect
+python tools/editkit/kit.py render --model assets/models/your-car.glb --template ai-clean-sweep \
+  --audio inputs/song.mp3 --duration 15 --size 360x640 --fps 30 --output runs/<key>/proof
+
+# final 9:16 30 fps render (project default; EditKit's own default 60 fps is overridden)
+python tools/editkit/kit.py render --config runs/<key>/job.json --fps 30 --size 1080x1920 --output runs/<key>/editkit-out
+
+# beats only / clip mode
+python tools/editkit/kit.py beats --audio inputs/song.mp3 --fps 30 --output runs/<key>/beats
+python tools/editkit/kit.py render --clip inputs/clip.mp4 --audio inputs/song.mp3 --template velocity --fps 30 --output runs/<key>/clip-out
+```
+
+| Template | Look | Notes for this project |
+| --- | --- | --- |
+| `ai-clean-sweep` | Slow 50° hero sweeps, cool/red light, dissolve | Added for this repo: minimal effects, no glass, no camera rush |
+| `polar` | Calm cool product shot, soft glow | Safe default for clean model shots |
+| `velocity` | Fast light-tunnel chase, whip transitions | Check against the slow-sweep motion rules when used as an integrated overlay |
+| `assembly` | Assembles multiple part meshes in the first shot | Model needs separate part meshes |
+| `noir` | Black and white, long camera arcs, dissolves | Calm cinematic option |
+| `ink` | High-contrast red raster graphic, slashes | Graphic look |
+| `eclipse` | Red/ice-blue ring, glass break at drop | **Glass break is banned in this project** - copy the template and set `"glass_on_drop": false` before use |
+
+Workflow rules for AI agents are in [`AGENTS.md`](AGENTS.md) and [`tools/editkit/AI_EDITING.md`](tools/editkit/AI_EDITING.md): proof at 360x640 before the final, 1080x1920 at 30 fps, no glass/wireframe/camera-rush, licensed models only, watermark and final loudness via Open Edit (`watermark.json` + `assets/watermark/watermark.css`, `openedit mux-audio` -14 LUFS). EditKit renders no text/watermark itself.
+
 ## Project structure
 
 ```text
 AI-Editing/
 ├─ AGENTS.md                    # The agent rulebook (read automatically)
 ├─ README.md
+├─ tools/
+│  └─ editkit/                  # EditKit 3D/template/beat toolkit (kit.py, engine/, templates/, docs/, examples/)
 ├─ assets/
 │  ├─ analysis/                 # Reference analyses (JAN, ANIME, TRENDS)
 │  ├─ branding/                 # Logo / README assets
@@ -125,9 +171,9 @@ AI-Editing/
 1. **Plan first, render second.** The agent writes `runs/<key>/PLAN.md` (watermark decision, song + beat grid + vocal entry/drop, shot list, footage/restyle material, colour arc, effect budget, audio plan, text plan) and self-reviews it against `AGENTS.md` and the latest user feedback.
 2. **Source & prep.** Download licensed/CC footage and real subject audio (car) or collect direct anime scenes / restyled character art (anime); log sources and licences in `assets/clips/README.md` and `runs/<key>/SOURCES.md`.
 3. **Beat-lock the edit.** Detect the exact beat grid with librosa; cuts and key effects land on detected beats/drop hits (car: every drop beat; anime: cuts every 1-3 beats, visual high on the vocal entry).
-4. **Build & render at 30 fps.** Open Edit page + 1080×1920, 30 fps, installed Chrome + JPEG capture for opaque renders (~55-60 s for ~30 s); add the inverted `@handle` watermark when enabled.
-5. **QA.** `openedit review`, dense contact sheets every 0.2 s, watermark checked on dark and bright shots, no people/hands/third-party watermarks/burned-in text, no credits on screen, no banned gimmicks, audio continuity, readable text.
-6. **Deliver & clean.** Final `.mp4` in `OUTPUT/`, credits in `SOURCES.md` + delivery message, temp QA/render caches removed (`watermark.json` is kept).
+4. **Build & render at 30 fps.** Open Edit page + 1080×1920, 30 fps, installed Chrome + JPEG capture for opaque renders (~55-60 s for ~30 s); add the inverted `@handle` watermark when enabled. **3D model work:** render EditKit proof at 360x640 first, then final at 1080x1920 30 fps with `ai-clean-sweep` or a copied template (`glass_on_drop` false), composite/finish in Open Edit.
+5. **QA.** `openedit review`, dense contact sheets every 0.2 s, watermark checked on dark and bright shots, no people/hands/third-party watermarks/burned-in text, no credits on screen, no banned gimmicks, audio continuity, readable text; for 3D also `kit.py doctor`, probe 1080x1920 30 fps, 5-6 frame sweep check.
+6. **Deliver & clean.** Final `.mp4` in `OUTPUT/`, credits in `SOURCES.md` + delivery message, temp QA/render caches removed (`watermark.json` is kept; `tools/editkit/` stays intact).
 
 ## Rendering performance
 
@@ -148,6 +194,8 @@ npx openedit render runs/<key>/index.html --out runs/<key>/out.mp4 \
 
 JPEG capture keeps chroma at half resolution (small 4:2:0 loss, disclosed in delivery); use PNG for alpha/transparency or maximum quality.
 
+**EditKit 3D renders** run through OpenGL 3.3 (`moderngl`) and encode through FFmpeg; a 360x640 2 s 30 fps proof renders in a few seconds on the tested Windows machine (Python 3.13, AMD Radeon iGPU). Render the small proof first, then the 1080x1920 30 fps final; outputs go to git-ignored `runs/<key>/`.
+
 ## Analysis library
 
 - **[JAN_EDIT_ANALYSIS.md](assets/analysis/JAN_EDIT_ANALYSIS.md)** - 30.7 s / 38-shot BMW M5 benchmark: cut statistics, dense-frame breakdown (3D logo before drop, glass shatter, stripes, light leaks, 3D cutaway, photo collage), music structure (akkiemi - *truth yandere^^ (speed Up)*, 172 BPM double-time, drop at 11.00 s), identified track and lessons from every iteration (v3-v8, GT-R edit, Marin anime test).
@@ -165,7 +213,7 @@ JPEG capture keeps chroma at half resolution (small 4:2:0 loss, disclosed in del
 
 ## Media, licences & credits
 
-This repository contains **rules, analysis, skills and workflow only** - no third-party video/audio binaries are committed. Downloaded clips, music, models and samples are stored locally and stay git-ignored. When adding media, use Creative Commons / licensed / user-provided material, record title, author, URL and licence in the matching `assets/*/README.md`, and keep rights notes in `runs/<key>/SOURCES.md`. **Fan edits are for personal, non-commercial use**; all characters, footage, music and trademarks remain the property of their respective rights holders.
+This repository contains **rules, analysis, skills, workflow and the EditKit toolkit**; no third-party footage/music binaries are committed, except EditKit's small bundled demo model and example previews under `tools/editkit/`. The bundled G63 demo model (`tools/editkit/eclipse/car.glb`, Ddiaz Design) is licensed **CC BY-NC-SA 4.0 - non-commercial use only**; replace it with your own or licensed model for other projects. Downloaded clips, music, models and samples are stored locally and stay git-ignored. When adding media, use Creative Commons / licensed / user-provided material, record title, author, URL and licence in the matching `assets/*/README.md`, and keep rights notes in `runs/<key>/SOURCES.md`. **Fan edits are for personal, non-commercial use**; all characters, footage, music and trademarks remain the property of their respective rights holders.
 
 ## Author
 

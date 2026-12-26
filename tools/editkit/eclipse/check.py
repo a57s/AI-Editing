@@ -1,0 +1,61 @@
+from main import *
+import sys
+
+a = [
+    12,
+    46,
+    74,
+    95,
+    126,
+    133,
+    145,
+    161,
+    174,
+    207,
+    242,
+    276,
+    308,
+    333,
+    347,
+    359,
+    379,
+    401,
+    419,
+    439,
+    461,
+    474,
+    496,
+    517,
+]
+b = [
+    541,
+    560,
+    583,
+    602,
+    620,
+    655,
+    676,
+    685,
+    707,
+    730,
+    769,
+    790,
+    804,
+    823,
+    845,
+    874,
+    894,
+    913,
+    935,
+    957,
+    971,
+    985,
+    1012,
+    1038,
+]
+seq = a if "b" not in sys.argv else b
+im = [cv.resize(main(i), (171, 304), interpolation=cv.INTER_AREA) for i in seq]
+cv.imwrite(
+    "/tmp/ck" + sys.argv[1] + ".jpg",
+    np.vstack([np.hstack(im[i : i + 6]) for i in range(0, len(im), 6)]),
+)

@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "fps": 60,
+  "frames": 480,
+  "template": "eclipse",
+  "bpm": 120.0,
+  "drop": null,
+  "shots": [
+    {
+      "start": 0,
+      "end": 41,
+      "seconds": 0.0,
+      "length": 0.68333,
+      "camera": {
+        "yaw": [
+          -39,
+          8
+        ],
+        "pitch": [
+          7,
+          3
+        ],
+        "zoom": [
+          0.9,
+          1.08
+        ]
+      },
+      "color": "#ff240c",
+      "room": 1,
+      "transition": "start",
+      "assemble": false
+    },
+    {
+      "start": 41,
+      "end": 71,
+      "seconds": 0.68333,
+      "length": 0.5,
+      "camera": {
+        "yaw": [
+          9,
+          56
+        ],
+        "pitch": [
+          4,
+          16
+        ],
+        "zoom": [
+          1.1,
+          1.02
+        ]
+      },
+      "color": "#91caff",
+      "room": 3,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 71,
+      "end": 101,
+      "seconds": 1.18333,
+      "length": 0.5,
+      "camera": {
+        "yaw": [
+          163,
+          212
+        ],
+        "pitch": [
+          15,
+          4
+        ],
+        "zoom": [
+          1.03,
+          1.1
+        ]
+      },
+      "color": "#ff240c",
+      "room": 1,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 101,
+      "end": 161,
+      "seconds": 1.68333,
+      "length": 1.0,
+      "camera": {
+        "yaw": [
+          -96,
+          -12
+        ],
+        "pitch": [
+          24,
+          5
+        ],
+        "zoom": [
+          0.88,
+          1.06
+        ]
+      },
+      "color": "#91caff",
+      "room": 3,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 161,
+      "end": 221,
+      "seconds": 2.68333,
+      "length": 1.0,
+      "camera": {
+        "yaw": [
+          -39,
+          8
+        ],
+        "pitch": [
+          7,
+          3
+        ],
+        "zoom": [
+          0.9,
+          1.08
+        ]
+      },
+      "color": "#ff240c",
+      "room": 1,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 221,
+      "end": 251,
+      "seconds": 3.68333,
+      "length": 0.5,
+      "camera": {
+        "yaw": [
+          9,
+          56
+        ],
+        "pitch": [
+          4,
+          16
+        ],
+        "zoom": [
+          1.1,
+          1.02
+        ]
+      },
+      "color": "#91caff",
+      "room": 3,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 251,
+      "end": 281,
+      "seconds": 4.18333,
+      "length": 0.5,
+      "camera": {
+        "yaw": [
+          163,
+          212
+        ],
+        "pitch": [
+          15,
+          4
+        ],
+        "zoom": [
+          1.03,
+          1.1
+        ]
+      },
+      "color": "#ff240c",
+      "room": 1,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 281,
+      "end": 341,
+      "seconds": 4.68333,
+      "length": 1.0,
+      "camera": {
+        "yaw": [
+          -96,
+          -12
+        ],
+        "pitch": [
+          24,
+          5
+        ],
+        "zoom": [
+          0.88,
+          1.06
+        ]
+      },
+      "color": "#91caff",
+      "room": 3,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 341,
+      "end": 401,
+      "seconds": 5.68333,
+      "length": 1.0,
+      "camera": {
+        "yaw": [
+          -39,
+          8
+        ],
+        "pitch": [
+          7,
+          3
+        ],
+        "zoom": [
+          0.9,
+          1.08
+        ]
+      },
+      "color": "#ff240c",
+      "room": 1,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 401,
+      "end": 431,
+      "seconds": 6.68333,
+      "length": 0.5,
+      "camera": {
+        "yaw": [
+          9,
+          56
+        ],
+        "pitch": [
+          4,
+          16
+        ],
+        "zoom": [
+          1.1,
+          1.02
+        ]
+      },
+      "color": "#91caff",
+      "room": 3,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 431,
+      "end": 461,
+      "seconds": 7.18333,
+      "length": 0.5,
+      "camera": {
+        "yaw": [
+          163,
+          212
+        ],
+        "pitch": [
+          15,
+          4
+        ],
+        "zoom": [
+          1.03,
+          1.1
+        ]
+      },
+      "color": "#ff240c",
+      "room": 1,
+      "transition": "iris",
+      "assemble": false
+    },
+    {
+      "start": 461,
+      "end": 480,
+      "seconds": 7.68333,
+      "length": 0.31667,
+      "camera": {
+        "yaw": [
+          -96,
+          -12
+        ],
+        "pitch": [
+          24,
+          5
+        ],
+        "zoom": [
+          0.88,
+          1.06
+        ]
+      },
+      "color": "#91caff",
+      "room": 3,
+      "transition": "iris",
+      "assemble": false
+    }
+  ]
+}

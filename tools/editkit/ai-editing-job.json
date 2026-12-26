@@ -1,0 +1,12 @@
+{
+  "template": "ai-clean-sweep",
+  "model": "inputs/model.glb",
+  "audio": "inputs/song.mp3",
+  "start": 0.0,
+  "duration": 15,
+  "fps": 30,
+  "size": "1080x1920",
+  "up": "Y",
+  "yaw": 0,
+  "output": "out/edit"
+}

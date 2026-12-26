@@ -1,0 +1,64 @@
+EDITKIT 01 | TEXT-MODUS / TEXT MODE
+
+Wenn die KI keine ZIP lesen kann, kopiere diesen Text in den Chat. Ergänze deine Dateinamen, Länge, Bildformat, gewünschten Look und bei Bedarf den Inhalt der Beatmap aus START.html. Ohne Ausführungsumgebung ist das Ziel eine nutzbare Konfiguration. Zum lokalen Rendern brauchst du weiterhin das entpackte Kit.
+
+AUFTRAG
+Erstelle mir aus meinen Angaben eine vollständige job.json für EditKit. Verwende nur die dokumentierten Schlüssel. Gib den lokalen Aufruf und auf Wunsch einen Schnittplan mit Zeitmarken dazu. Wenn ich eine beats.json bereitstelle, nutze ihre Zeiten. Erfinde keine gemessenen Beats, Drops oder gerenderten Dateien. Antworte in meiner Sprache.
+
+- **Text only**. If the assistant cannot open archives, use the content of AI_TEXT_ONLY.txt. It includes a job example and every built-in template. The user can also supply beats.json or beats.csv exported from the local browser tool in START.html. A text model can propose a config. It cannot measure a song or confirm a render without the relevant tools.
+- **Analysis**. With Python, NumPy, SciPy and FFmpeg, run `python kit.py beats --audio inputs/song.mp3 --output out/analysis` or `python kit.py plan --config job.json`. Use the measured timestamps from the files. A beatmap may also be supplied directly.
+- **Clip**. With OpenCV and FFmpeg use `clip` in place of `model`. No GPU context required. No 3D assembly in this mode.
+- **3D**. Check `python kit.py doctor` and `python kit.py inspect --model inputs/model.glb`. Use the starter below. The packaged G63 is a noncommercial demonstration asset. Prefer the user's asset for a different subject.
+- **Custom edits**. Use the same keys as the JSON templates. For combined stock and CGI shots the archived Eclipse source is an implementation example. The universal runner accepts one visual source per render.
+
+## Portable job.json
+
+```json
+{
+  "template": "eclipse",
+  "model": "inputs/model.glb",
+  "audio": "inputs/song.mp3",
+  "start": 0.0,
+  "duration": 15,
+  "size": "1080x1920",
+  "fps": 60,
+  "up": "Y",
+  "yaw": 0,
+  "output": "out/film"
+}
+```
+
+Template IDs are `eclipse`, `velocity`, `assembly`, `noir`, `ink`, `polar`. A name ending in .json points to a custom template. Use paths relative to the job file. Select just one of `model` or `clip`. An MP4 can be the audio source. If tempo is ambiguous, set `bpm` in beats per minute and `offset` in seconds from the selected start. Use `drop` only for a known edit point. When a beatmap is supplied, set `"map": "beats.json"` and remove `duration`, `drop`, `bpm` and `offset` from the job. Omit `start` to use the original map position. Keep audio separate from the template.
+
+```bash
+python kit.py plan --config job.json --output out/plan
+python kit.py render --config job.json --size 360x640 --duration 3 --output out/proof
+python kit.py render --config job.json
+```
+
+For the proof, do not override the duration when a map is used. If a manual drop or offset falls outside the proof window, use a separate short config without those markers. Inspect output preview, probe.json, beats.json and timeline.json. The proof does not verify the full export.
+
+TIMING
+Job fields are case sensitive. Relative paths start next to the job file. Job source must be either model or clip. If neither is specified, the demo G63 is used. G63 artwork by Ddiaz Design and its previews are for noncommercial use under CC BY-NC-SA 4.0. Use a user-supplied licensed asset in other projects. For MP4 soundtrack extraction set audio to the MP4 filename. The clip input starts at frame zero. Job start affects audio only. Playback with no audio is silent.
+Use a positive integer fps from 1 to 120 and even dimensions, e.g. 1080x1920. A supplied length is at least 0.25 seconds. The offset and drop are relative to the selected audio segment. A beats.json uses duration_sec, source_start, beats (objects with seconds and optional strength 0 to 1), and an optional drop object with seconds. Timing in seconds takes priority over frame indices. Frames are zero based. Use round(seconds * fps). Each shot includes its start frame and excludes its end. Cycle beats_per_shot, camera, room and palette independently. Drop marks a priority cut if clear of the edges. Allow at least about 0.16 s per shot.
+For a custom look, output the full separate template as look.json and set template to look.json in the job. Keep all effects keys. Yaw, pitch and zoom pairs represent the beginning and the end of one shot. Clip mode uses 2D movement and transitions. Only 3D mode supports actual camera orbits, rooms, glass_on_drop and assemble_first. Assembly requires multiple meshes in the model.
+
+BUILT-IN TEMPLATES
+
+Eclipse
+{"id":"eclipse","name":"Eclipse","description":"Roter Lichtring, eisblauer Gegenschuss und Glasbruch am Drop.","room":[1,3],"palette":["#ff240c","#91caff"],"beats_per_shot":[2,1,1,2],"transition":"iris","effects":{"punch":0.14,"shake":0.026,"roll":10,"glow":0.64,"split":0.012,"flash":0.17,"lines":0.48,"ink":0,"mono":0},"glass_on_drop":true,"assemble_first":false,"shots":[{"yaw":[-39,8],"pitch":[7,3],"zoom":[0.9,1.08]},{"yaw":[9,56],"pitch":[4,16],"zoom":[1.1,1.02]},{"yaw":[163,212],"pitch":[15,4],"zoom":[1.03,1.1]},{"yaw":[-96,-12],"pitch":[24,5],"zoom":[0.88,1.06]}]}
+
+Velocity
+{"id":"velocity","name":"Velocity","description":"Schnelle Verfolgungsfahrten, Lichtstreifen und seitliche Wischblenden.","room":[2],"palette":["#00aaff","#ff220b"],"beats_per_shot":[1,1,2],"transition":"whip","effects":{"punch":0.18,"shake":0.032,"roll":14,"glow":0.64,"split":0.019,"flash":0.14,"lines":0.95,"ink":0,"mono":0},"assemble_first":false,"shots":[{"yaw":[-32,14],"pitch":[4,6],"zoom":[1,1.12]},{"yaw":[34,80],"pitch":[5,12],"zoom":[1.28,0.97]},{"yaw":[172,119],"pitch":[3,14],"zoom":[1.03,1.16]},{"yaw":[77,5],"pitch":[22,4],"zoom":[0.89,1.08]}]}
+
+Assembly
+{"id":"assembly","name":"Assembly","description":"Explosionsansicht und Zusammenbau im ersten Shot, danach Rundfahrt.","room":[0,3,1],"palette":["#37d5ff","#b4eeff","#ff3a10"],"beats_per_shot":[4,2,2],"transition":"scan","effects":{"punch":0.074,"shake":0.009,"roll":5,"glow":0.57,"split":0.007,"flash":0.08,"lines":0.23,"ink":0,"mono":0},"assemble_first":true,"shots":[{"yaw":[-42,29],"pitch":[18,8],"zoom":[0.74,1]},{"yaw":[29,-26],"pitch":[8,4],"zoom":[1,1.11]},{"yaw":[146,204],"pitch":[3,13],"zoom":[1.02,0.92]}]}
+
+Noir
+{"id":"noir","name":"Noir","description":"Schwarz-Weiß, lange Kamerabögen und weiche Überblendungen.","room":[0,3],"palette":["#a8b7c9","#ddddff"],"beats_per_shot":[4,4,2],"transition":"dissolve","effects":{"punch":0.024,"shake":0.001,"roll":2,"glow":0.25,"split":0,"flash":0,"lines":0,"ink":0,"mono":1},"assemble_first":false,"shots":[{"yaw":[-56,16],"pitch":[12,6],"zoom":[0.86,1.01]},{"yaw":[149,205],"pitch":[4,11],"zoom":[0.95,1.03]},{"yaw":[86,114],"pitch":[10,7],"zoom":[1.04,0.99]}]}
+
+Ink
+{"id":"ink","name":"Ink","description":"Grafischer Rasterdruck, Kontrastwechsel und schräge Farbschnitte.","room":[3,1],"palette":["#ff3018","#ff5717"],"beats_per_shot":[1,2,1],"transition":"slash","effects":{"punch":0.12,"shake":0.014,"roll":9,"glow":0.27,"split":0.005,"flash":0.075,"lines":0.68,"ink":0.91,"mono":0},"assemble_first":false,"shots":[{"yaw":[22,82],"pitch":[6,4],"zoom":[0.95,1.02]},{"yaw":[154,212],"pitch":[14,9],"zoom":[1.05,1.2]},{"yaw":[-61,0],"pitch":[18,6],"zoom":[0.93,1.06]}]}
+
+Polar
+{"id":"polar","name":"Polar","description":"Kühle, ruhige Produktaufnahme mit zurückhaltendem Lichtsaum.","room":[3,0],"palette":["#69e7ff","#bba8ff"],"beats_per_shot":[3,3,4],"transition":"iris","effects":{"punch":0.046,"shake":0.003,"roll":3,"glow":0.39,"split":0.002,"flash":0,"lines":0.03,"ink":0,"mono":0},"assemble_first":false,"shots":[{"yaw":[-44,28],"pitch":[12,7],"zoom":[0.8,0.99]},{"yaw":[63,136],"pitch":[18,9],"zoom":[0.96,0.93]},{"yaw":[193,309],"pitch":[5,14],"zoom":[0.95,0.89]}]}

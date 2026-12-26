@@ -55,3 +55,10 @@ desktop.ini
 .env
 .env.*
 .claude/settings.local.json
+
+# EditKit tool: keep the bundled demo model and example previews in git
+!tools/editkit/**
+tools/editkit/out/
+tools/editkit/.venv/
+tools/editkit/**/__pycache__/
+tools/editkit/**/*.pyc

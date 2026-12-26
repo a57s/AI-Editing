@@ -1,0 +1,5 @@
+[{'codec_name': 'h264', 'width': 1080, 'height': 1920, 'r_frame_rate': '60/1', 'avg_frame_rate': '60/1', 'duration': '17.366667', 'nb_frames': '1042'}, {'codec_name': 'aac', 'sample_rate': '44100', 'channels': 2, 'r_frame_rate': '0/0', 'avg_frame_rate': '0/0', 'duration': '17.366009', 'nb_frames': '749'}]
+Tonversatz (s) 0.525 Korrelation 0.9994335731051393
+Startzeit der Audioquelle (s) 0.008345 Schnitt auf der Quellzeitachse (s) 0.5333450000000001
+Bilder 1042 identische Nachbarbilder 0 kleinster mittlerer Pixelunterschied 1.252
+Helligkeitsbereich der Bildmittelwerte [  2.78853202  40.93434124 186.82204861]

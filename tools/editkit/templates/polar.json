@@ -1,0 +1,75 @@
+{
+  "id": "polar",
+  "name": "Polar",
+  "description": "Kühle, ruhige Produktaufnahme mit zurückhaltendem Lichtsaum.",
+  "room": [
+    3,
+    0
+  ],
+  "palette": [
+    "#69e7ff",
+    "#bba8ff"
+  ],
+  "beats_per_shot": [
+    3,
+    3,
+    4
+  ],
+  "transition": "iris",
+  "effects": {
+    "punch": 0.046,
+    "shake": 0.003,
+    "roll": 3,
+    "glow": 0.39,
+    "split": 0.002,
+    "flash": 0,
+    "lines": 0.03,
+    "ink": 0,
+    "mono": 0
+  },
+  "assemble_first": false,
+  "shots": [
+    {
+      "yaw": [
+        -44,
+        28
+      ],
+      "pitch": [
+        12,
+        7
+      ],
+      "zoom": [
+        0.8,
+        0.99
+      ]
+    },
+    {
+      "yaw": [
+        63,
+        136
+      ],
+      "pitch": [
+        18,
+        9
+      ],
+      "zoom": [
+        0.96,
+        0.93
+      ]
+    },
+    {
+      "yaw": [
+        193,
+        309
+      ],
+      "pitch": [
+        5,
+        14
+      ],
+      "zoom": [
+        0.95,
+        0.89
+      ]
+    }
+  ]
+}

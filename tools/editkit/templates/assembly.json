@@ -1,0 +1,77 @@
+{
+  "id": "assembly",
+  "name": "Assembly",
+  "description": "Explosionsansicht und Zusammenbau im ersten Shot, danach Rundfahrt.",
+  "room": [
+    0,
+    3,
+    1
+  ],
+  "palette": [
+    "#37d5ff",
+    "#b4eeff",
+    "#ff3a10"
+  ],
+  "beats_per_shot": [
+    4,
+    2,
+    2
+  ],
+  "transition": "scan",
+  "effects": {
+    "punch": 0.074,
+    "shake": 0.009,
+    "roll": 5,
+    "glow": 0.57,
+    "split": 0.007,
+    "flash": 0.08,
+    "lines": 0.23,
+    "ink": 0,
+    "mono": 0
+  },
+  "assemble_first": true,
+  "shots": [
+    {
+      "yaw": [
+        -42,
+        29
+      ],
+      "pitch": [
+        18,
+        8
+      ],
+      "zoom": [
+        0.74,
+        1
+      ]
+    },
+    {
+      "yaw": [
+        29,
+        -26
+      ],
+      "pitch": [
+        8,
+        4
+      ],
+      "zoom": [
+        1,
+        1.11
+      ]
+    },
+    {
+      "yaw": [
+        146,
+        204
+      ],
+      "pitch": [
+        3,
+        13
+      ],
+      "zoom": [
+        1.02,
+        0.92
+      ]
+    }
+  ]
+}

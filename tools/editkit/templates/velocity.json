@@ -1,0 +1,88 @@
+{
+  "id": "velocity",
+  "name": "Velocity",
+  "description": "Schnelle Verfolgungsfahrten, Lichtstreifen und seitliche Wischblenden.",
+  "room": [
+    2
+  ],
+  "palette": [
+    "#00aaff",
+    "#ff220b"
+  ],
+  "beats_per_shot": [
+    1,
+    1,
+    2
+  ],
+  "transition": "whip",
+  "effects": {
+    "punch": 0.18,
+    "shake": 0.032,
+    "roll": 14,
+    "glow": 0.64,
+    "split": 0.019,
+    "flash": 0.14,
+    "lines": 0.95,
+    "ink": 0,
+    "mono": 0
+  },
+  "assemble_first": false,
+  "shots": [
+    {
+      "yaw": [
+        -32,
+        14
+      ],
+      "pitch": [
+        4,
+        6
+      ],
+      "zoom": [
+        1,
+        1.12
+      ]
+    },
+    {
+      "yaw": [
+        34,
+        80
+      ],
+      "pitch": [
+        5,
+        12
+      ],
+      "zoom": [
+        1.28,
+        0.97
+      ]
+    },
+    {
+      "yaw": [
+        172,
+        119
+      ],
+      "pitch": [
+        3,
+        14
+      ],
+      "zoom": [
+        1.03,
+        1.16
+      ]
+    },
+    {
+      "yaw": [
+        77,
+        5
+      ],
+      "pitch": [
+        22,
+        4
+      ],
+      "zoom": [
+        0.89,
+        1.08
+      ]
+    }
+  ]
+}

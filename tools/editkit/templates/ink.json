@@ -1,0 +1,75 @@
+{
+  "id": "ink",
+  "name": "Ink",
+  "description": "Grafischer Rasterdruck, Kontrastwechsel und schräge Farbschnitte.",
+  "room": [
+    3,
+    1
+  ],
+  "palette": [
+    "#ff3018",
+    "#ff5717"
+  ],
+  "beats_per_shot": [
+    1,
+    2,
+    1
+  ],
+  "transition": "slash",
+  "effects": {
+    "punch": 0.12,
+    "shake": 0.014,
+    "roll": 9,
+    "glow": 0.27,
+    "split": 0.005,
+    "flash": 0.075,
+    "lines": 0.68,
+    "ink": 0.91,
+    "mono": 0
+  },
+  "assemble_first": false,
+  "shots": [
+    {
+      "yaw": [
+        22,
+        82
+      ],
+      "pitch": [
+        6,
+        4
+      ],
+      "zoom": [
+        0.95,
+        1.02
+      ]
+    },
+    {
+      "yaw": [
+        154,
+        212
+      ],
+      "pitch": [
+        14,
+        9
+      ],
+      "zoom": [
+        1.05,
+        1.2
+      ]
+    },
+    {
+      "yaw": [
+        -61,
+        0
+      ],
+      "pitch": [
+        18,
+        6
+      ],
+      "zoom": [
+        0.93,
+        1.06
+      ]
+    }
+  ]
+}
