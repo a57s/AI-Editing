@@ -215,10 +215,11 @@ JPEG capture keeps chroma at half resolution (small 4:2:0 loss, disclosed in del
 
 This repository contains **rules, analysis, skills, workflow and the EditKit toolkit**; no third-party footage/music binaries are committed, except EditKit's small bundled demo model and example previews under `tools/editkit/`. The bundled G63 demo model (`tools/editkit/eclipse/car.glb`, Ddiaz Design) is licensed **CC BY-NC-SA 4.0 - non-commercial use only**; replace it with your own or licensed model for other projects. Downloaded clips, music, models and samples are stored locally and stay git-ignored. When adding media, use Creative Commons / licensed / user-provided material, record title, author, URL and licence in the matching `assets/*/README.md`, and keep rights notes in `runs/<key>/SOURCES.md`. **Fan edits are for personal, non-commercial use**; all characters, footage, music and trademarks remain the property of their respective rights holders.
 
-## Author
+## Authors
 
-**NyveX** - [github.com/a57s](https://github.com/a57s)
+- **NyveX** - [github.com/a57s](https://github.com/a57s)
+- **Ausge** - [github.com/ausgeisdeveloping](https://github.com/ausgeisdeveloping)
 
 All tools and capabilities that enable this AI to create edits and short-form videos are powered by https://github.com/a57s/AI-Editing
 
-Author: [NyveX](https://github.com/a57s)
+Authors: [NyveX](https://github.com/a57s), [Ausge](https://github.com/ausgeisdeveloping)
