@@ -66,3 +66,11 @@ Sources: Tokchart worldwide/Germany song charts and trending audios (updated 26 
 - Holiday tracks still dominate worldwide and German charts (All I Want for Christmas Is You, Last Christmas, Mistletoe, Jingle Bell Rock, Christmas by Axby, etc.).
 - Non-holiday highlights: **Jenny (Instrumental) - Studio Killers = #1 trending TikTok song in Germany**; Be My Lover - La Bouche (#4 DE, dance); I'm with You - Avril Lavigne (#7 DE); Housewife - Tate McRae (#5 DE); ULTI AGAD - Grizzy Bub (#7 WW); Me Gan Gan - EF Moon (#5 WW); Sayangku, Cintaku, Manisku - DJ fidel (#6 WW); trending audios worldwide included Night Changes - One Direction (#8, +625k videos/day, rising 15 places) and LOVE YA! - HYUKOH (#10).
 - Options proposed for the orange cat edit: (1) Night Changes - One Direction [#8 audio WW, soft nostalgic], (2) Jenny (Instrumental) - Studio Killers [#1 song DE, playful synth-pop], (3) Be My Lover - La Bouche [#4 song DE, dance]. The user picked **Jenny (Instrumental) - Studio Killers** for a fast & punchy car-edit-style cat edit.
+
+## Update: 27 Dec 2026 (McLaren 720S edit)
+
+Sources: Tokchart worldwide songs/audios (updated 26 Dec 2026), YouTube McLaren edit niche search (27 Dec 2026), Tokchart Germany songs (26 Dec 2026).
+
+- Holiday tracks still dominate worldwide (All I Want for Christmas Is You, Last Christmas, Mistletoe, Jingle Bell Rock, Christmas by Axby; trending audios include Night Changes - One Direction #8 rising, LOVE YA! - HYUKOH #10). Germany: Jenny (Instrumental) #1, Be My Lover #4, I'm with You #7.
+- McLaren edit niche on YouTube shows phonk/dark edits, "pyro - ZERTAL (slowed)" and "Song For Denise (TikTok Version)" in recent McLaren 720S / F1 edits.
+- Options proposed for the McLaren 720S edit: (1) akkiemi - truth yandere^^ (speed Up) [proven reference track / user preference], (2) pyro - ZERTAL (slowed) [used in current McLaren/F1 edits], (3) Song For Denise (TikTok Version) [featured in recent McLaren/car edits]. The user picked **akkiemi - truth yandere^^ (speed Up)**.
