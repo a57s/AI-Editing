@@ -22,3 +22,13 @@ Unofficial; not affiliated with BMW AG. "BMW" and "M5" are trademarks of BMW AG.
 - **License:** CC BY-NC-SA 4.0 (non-commercial only) - https://creativecommons.org/licenses/by-nc-sa/4.0/
 - **Local copy:** `tools/editkit/eclipse/car.glb` (bundled with EditKit, 5.5 MB), plus the kit's example previews in `tools/editkit/examples/`.
 - **Used in:** EditKit demo/starter renders only (no `OUTPUT/` edit). Replace with your own or licensed model for other subjects; not for commercial use. Full credit text is in `tools/editkit/docs/SOURCES.md`.
+
+
+## mclaren-3d-supercar.glb
+
+- **Title:** Sports Car
+- **Author:** Quaternius (https://poly.pizza/u/Quaternius)
+- **Source:** https://poly.pizza/m/OyqKvX9xNh (downloaded 2026-12-27; GLB: https://static.poly.pizza/e6410e19-a88f-4158-bc91-c19fccf85028.glb)
+- **License:** CC0 1.0 Public Domain (Public Domain / CC0 on Poly Pizza)
+- **Local copy:** `assets/models/mclaren-3d-supercar.glb` (12 meshes, 3066 triangles, orange supercar; uncompressed GLB)
+- **Used in:** `OUTPUT/mclaren-720s-papaya-edit.mp4` - EditKit 3D render `runs/mclaren-3d/job.json` + `runs/mclaren-3d/templates/mclaren-3d.json` (7 s, 1080x1920, 30 fps, light-ring/tunnel/fog stages); slices used for pre-drop 3D hero (8.64-10.32 s), 3 drop beats (shots 47-49) and final 3D hero (29.16-30.72 s). Non-commercial fan edit.

@@ -9,6 +9,17 @@ It is used together with Open Edit:
 
 The original kit documentation is in `README.md`, `AI_START.md`, `KIT.json`, `docs/MODELLE.md`, `docs/BEATS.md`, `docs/TEMPLATES.md`, `docs/SOURCES.md` (German).
 
+
+## Active use in edits (required, user decision 2026-12-27)
+
+- **3D models are encouraged** for this project's **non-commercial fan edits**: use CC0/CC-BY/free/online/downloadable/bundled models without worrying about copyright for this non-commercial fan use; still log source/author/licence in `assets/models/README.md`, `SOURCES.md` and the delivery message (never on screen; never commercial). Example: `assets/models/mclaren-3d-supercar.glb` (Quaternius "Sports Car", CC0, poly.pizza) used in the McLaren edit.
+- **EditKit must be actively used in edits** - read its examples and shader/3D explanations and use them, do not ignore/refuse them:
+  - `tools/editkit/eclipse/` - archived full 3D/shader project (`main.py`, `studio.py`, `optics.py`, `mesh.py`, `glass.py`, `intro.py`, `trails.py`, `timing.py`, `cameras.py`, `beats.py`, `finish.py`, `vehicle.frag`, `vehicle.vert`, `space.frag`, `optical.frag`, `transitions.frag`, `studio.hdr`, `car.glb`): light-ring stage, tunnel, volumetric fog, reflections, camera logic.
+  - `tools/editkit/engine/` (`scene.py`, `edit.py`, `model.py`, `timeline.py`, `audio.py`, `generic.frag`, `generic.vert`), `tools/editkit/templates/`, `tools/editkit/examples/` (6 preview MP4s), `START.html`, docs.
+- **Car-edit pattern (used by the McLaren edit):** render a 7 s 3D/shader clip at 1080x1920 30 fps with a custom template on light-ring/tunnel/fog stages (`runs/mclaren-3d/templates/mclaren-3d.json`, `runs/mclaren-3d/job.json`, model `assets/models/mclaren-3d-supercar.glb`; effects include strong shake/punch/glow/lines, no glass), copy `render.mp4` to the edit run as `footage-src/mclaren-3d-9x16.mp4`, add it as an EDL source and cut slices on beats: pre-drop 3D hero 8.64-10.32 s (clip 0.15-1.85 s), 3 drop beats (clip 2.10, 3.10, 4.10 s), final 3D hero 29.16-30.72 s (clip 5.15-6.72 s). No on-screen text is added - only the Open Edit watermark.
+- **Default no on-screen text (TikTok style):** do not add title cards, model-name wordmarks or end-card text unless the user explicitly asks; only the saved watermark stays on screen.
+- **Strong shakes:** cut-entry shake (~12-18 px), continuous handheld micro-shake, beat-kick shake on every drop beat, strong impact shake on gas launch/final hit; templates use `effects.shake`/`punch`/`roll`.
+
 ## Requirements and setup
 
 - Python 3.12+ (tested here with Python 3.13 on Windows).

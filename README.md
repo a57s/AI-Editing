@@ -21,9 +21,9 @@
 
 **AI-Editing** is a ready-to-use project folder for the **OpenCode desktop app** (and other capable coding agents). It gives the agent everything it needs to plan, build, render and QA release-quality TikTok-style edits:
 
-- **Car edits** - cinematic night/road footage, real engine audio, beat-locked cuts on every drop beat, minimal non-repetitive effects, 3D wordmarks, optional exploded 3D model over a continuing driving shot, 30 fps, 9:16.
+- **Car edits** - cinematic night/road footage, real engine audio, beat-locked cuts on every drop beat, strong shakes, minimal non-repetitive effects, EditKit 3D model/shader clips cut in on beats (pre-drop hero, drop inserts, final hero), 30 fps, 9:16, clean TikTok style with no on-screen text by default (only the watermark).
 - **Anime edits** - soft, emotional edits: direct anime scenes + restyled character cutouts (outfit/pose variants), slowed/remix/love-story music, cutout intro → vocal-entry drop → expression montage → hero hold with title, bloom/pastel/sunset colour arcs, minimal text (or kinetic lyrics when requested).
-- **3D model edits and 3D render passes** - rendered locally with the bundled **EditKit** toolkit (`tools/editkit/`, Python + OpenGL): GLB/GLTF/OBJ/PLY/STL models, six built-in templates plus the project's `ai-clean-sweep`, beat detection, clip mode and an offline browser beat tool. 3D passes are composited/finished in Open Edit with the saved watermark and normalised audio.
+- **3D model edits and 3D render passes** - rendered locally with the bundled **EditKit** toolkit (`tools/editkit/`, Python + OpenGL) and actively used in edits: GLB/GLTF/OBJ/PLY/STL models (3D models are encouraged for non-commercial fan edits), light-ring/tunnel/fog shader stages, six built-in templates plus the project's `ai-clean-sweep`, beat detection, clip mode and an offline browser beat tool. EditKit 3D clips are cut into the EDL like footage or composited/finished in Open Edit with the saved watermark and normalised audio.
 - **Saved watermark** - on the first chat the agent asks once whether to add a watermark; the answer is saved in `watermark.json` and applied to every later edit as inverted transparent `@handle` text, bottom center (or no watermark if declined).
 - **A disciplined workflow** - plan first and self-review before building, lock cuts to the real beat grid, render with an accelerated 30 fps pipeline, QA with dense frames and `openedit review`, clean up temp files, document sources and licences.
 
@@ -91,10 +91,10 @@ Media files (clips, models, music, references, renders) are **git-ignored** - th
 | --- | --- | --- | --- |
 | Length | ~30 s | 14-18 s | 2-15 s per render/pass |
 | Music | Real popular phonk/edit track on request; beat grid via librosa; every drop beat cut | Slowed / remix / love-story / pop track; **visual high = vocal entry** | Supplied song/audio analysed by EditKit (or our existing beat map); no synth placeholder |
-| Material | Licensed/CC cinematic car footage at highest resolution; hook shows the car accelerating; gas/launch moment on the drop | Direct anime scenes + AI/digitally restyled character cutouts (outfit/pose variants) | Licensed GLB/GLTF/OBJ/PLY/STL model (own / CC0 / CC BY), optional licensed clip in clip mode |
+| Material | Licensed/CC cinematic car footage at highest resolution + EditKit 3D model/shader clips; hook shows the car accelerating; gas/launch moment on the drop | Direct anime scenes + AI/digitally restyled character cutouts (outfit/pose variants) | GLB/GLTF/OBJ/PLY/STL 3D models (non-commercial fan use; CC0/CC BY/free/online models welcome), optional clip in clip mode |
 | Structure | Hook → build → pre-drop logo → gas launch on drop → every-beat cuts (optional integrated exploded 3D model) → end card | Quiet build-up/cutout intro → vocal-entry drop (bloom burst, brighter palette) → expression montage → hero hold + title → fade | Beat-synced camera sweeps/shots from a template (`ai-clean-sweep`, `polar`, `velocity`, `assembly`, `noir`, `ink`; `eclipse` only with glass disabled), proof then final |
-| Look | Dark high-contrast, cool shadows, red/blue accents, minimal non-repetitive effects | Pastel/blue-hour/sunset, bloom, light leaks, bokeh/particles/rain, soft transitions, colour arc as feeling | Lit 3D stage, floor reflection, glow, slow controlled hero sweep; no glass shatter/camera rush |
-| Text | Model/logo + tiny end title; **no credits on screen** | None/minimal; optional giant white kinetic lyrics; **no credits on screen** | None in EditKit render; watermark/model title added via Open Edit; **no credits on screen** |
+| Look | Dark high-contrast, cool shadows, red/blue accents, strong shakes (cut-entry, beat-kick, handheld, gas-launch/final hit), minimal non-repetitive effects | Pastel/blue-hour/sunset, bloom, light leaks, bokeh/particles/rain, soft transitions, colour arc as feeling | Lit 3D stage, floor reflection, glow, slow controlled hero sweep; no glass shatter/camera rush |
+| Text | **Default: no on-screen text at all** (clean TikTok style; only the watermark) - title/logo only if requested; **no credits on screen** | None/minimal; optional giant white kinetic lyrics; **no credits on screen** | None in EditKit render; only watermark via Open Edit; **no credits on screen** |
 | Watermark | Saved inverted transparent `@handle`, bottom center (or none) | Saved inverted transparent `@handle`, bottom center (or none) | Added via Open Edit page (`watermark.json` + `watermark.css`) |
 | Audio | Real engine/launch/voice audio continuing under the picture + SFX, −14 LUFS | Song/vocals dominant + gentle SFX, −14 LUFS | EditKit AAC output or Open Edit mux-audio, −14 LUFS |
 | Output | 1080×1920, 30 fps, H.264 + AAC `.mp4` | 1080×1920, 30 fps, H.264 + AAC `.mp4` | 1080×1920, **30 fps** (EditKit default 60 is overridden unless requested) |
@@ -127,6 +127,8 @@ python tools/editkit_project.py beats --input runs/<key>/music/beatgrid.json --o
 python tools/editkit/kit.py beats --audio inputs/song.mp3 --fps 30 --output runs/<key>/beats
 python tools/editkit/kit.py render --clip inputs/clip.mp4 --audio inputs/song.mp3 --template velocity --fps 30 --output runs/<key>/clip-out
 ```
+
+**EditKit is meant to be used in real edits, not just bundled.** Render a 3D/shader clip (3D car model on light-ring/tunnel/fog stages, custom template with strong shake/punch/glow/lines) at 1080x1920 30 fps, proof first, copy it to the run's `footage-src/` and cut slices into the EDL on beats (pre-drop 3D hero, 3D drop inserts, final 3D hero) or composite in the Open Edit page. Example: `runs/mclaren-3d/job.json` + `runs/mclaren-3d/templates/mclaren-3d.json` -> `runs/mclaren-edit/footage-src/mclaren-3d-9x16.mp4` (used for the McLaren edit pre-drop 8.64-10.32 s, 3 drop beats and the final 1.57 s). Read the kit's archived full 3D/shader project `tools/editkit/eclipse/` (`vehicle.frag`, `space.frag`, `optical.frag`, `transitions.frag`, `studio.py`, `optics.py`, ...), `engine/`, `examples/` and `docs/` for shader/3D explanations. 3D models are encouraged for non-commercial fan edits (CC0/CC-BY/free/online models; log source/licence in `assets/models/README.md`, `SOURCES.md` and delivery; never commercial use).
 
 The bundled **editkit skill** (`.agents/skills/editkit`, `.claude/skills/editkit`) contains the full workflow. Note: EditKit/trimesh needs an uncompressed GLB/GLTF/OBJ/PLY/STL; the web-meshopt BMW M5 GLB in `assets/models/` cannot be loaded directly - export an uncompressed GLB for EditKit.
 
@@ -176,7 +178,7 @@ AI-Editing/
 1. **Plan first, render second.** The agent writes `runs/<key>/PLAN.md` (watermark decision, song + beat grid + vocal entry/drop, shot list, footage/restyle material, colour arc, effect budget, audio plan, text plan) and self-reviews it against `AGENTS.md` and the latest user feedback.
 2. **Source & prep.** Download licensed/CC footage and real subject audio (car) or collect direct anime scenes / restyled character art (anime); log sources and licences in `assets/clips/README.md` and `runs/<key>/SOURCES.md`.
 3. **Beat-lock the edit.** Detect the exact beat grid with librosa; cuts and key effects land on detected beats/drop hits (car: every drop beat; anime: cuts every 1-3 beats, visual high on the vocal entry).
-4. **Build & render at 30 fps.** Open Edit page + 1080×1920, 30 fps, installed Chrome + JPEG capture for opaque renders (~55-60 s for ~30 s); add the inverted `@handle` watermark when enabled. **3D model work:** render EditKit proof at 360x640 first, then final at 1080x1920 30 fps with `ai-clean-sweep` or a copied template (`glass_on_drop` false), composite/finish in Open Edit.
+4. **Build & render at 30 fps.** Open Edit page + 1080×1920, 30 fps, installed Chrome + JPEG capture for opaque renders (~55-60 s for ~30 s); add the inverted `@handle` watermark when enabled. **3D model work:** render EditKit proof at 360x640 first, then final at 1080x1920 30 fps with a custom/copied template (`glass_on_drop` false; light-ring/tunnel/fog stages, strong shake), cut the 3D clip into the EDL on beats and/or composite in Open Edit. Default is a clean TikTok-style edit without on-screen text (only the watermark).
 5. **QA.** `openedit review`, dense contact sheets every 0.2 s, watermark checked on dark and bright shots, no people/hands/third-party watermarks/burned-in text, no credits on screen, no banned gimmicks, audio continuity, readable text; for 3D also `kit.py doctor`, probe 1080x1920 30 fps, 5-6 frame sweep check.
 6. **Deliver & clean.** Final `.mp4` in `OUTPUT/`, credits in `SOURCES.md` + delivery message, temp QA/render caches removed (`watermark.json` is kept; `tools/editkit/` stays intact).
 
@@ -213,6 +215,8 @@ JPEG capture keeps chroma at half resolution (small 4:2:0 loss, disclosed in del
 - Real song drives the cut; no placeholder synth beats; audio normalised to **−14 LUFS**
 - Licensed or user-cleared footage; credits documented in `SOURCES.md` and shown in the delivery message - **never as on-screen credits**
 - Inverted transparent `@handle` watermark bottom center when `watermark.json` is enabled; none when disabled
+- **Default: no on-screen text** except the saved watermark (clean TikTok style; title/wordmark only if the user asks)
+- Strong visible shakes (cut-entry, beat-kick, handheld, gas-launch/final hit) and EditKit 3D model/shader moments
 - No statistics, no decorative motion graphics, no glass-shatter/wireframe/camera-rush gimmicks
 - Plan-first, self-reviewed, QA'd with dense frames and `openedit review`
 
