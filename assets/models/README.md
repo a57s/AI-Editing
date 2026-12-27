@@ -32,3 +32,19 @@ Unofficial; not affiliated with BMW AG. "BMW" and "M5" are trademarks of BMW AG.
 - **License:** CC0 1.0 Public Domain (Public Domain / CC0 on Poly Pizza)
 - **Local copy:** `assets/models/mclaren-3d-supercar.glb` (12 meshes, 3066 triangles, orange supercar; uncompressed GLB)
 - **Used in:** EditKit 3D test/example render `runs/mclaren-3d/job.json` + `runs/mclaren-3d/templates/mclaren-3d.json` (7 s, 1080x1920, 30 fps, light-ring/tunnel/fog stages). The resulting low-poly 3D clips were removed again from the final `OUTPUT/mclaren-720s-papaya-edit.mp4` (user feedback 2026-12-27: too blocky) and replaced with real footage; the model and render files are kept as an EditKit workflow reference only. Non-commercial fan edit.
+
+## FlightGear Concorde (Eclipse Seeker remake)
+
+- **Title:** FGADDONS Concorde for FlightGear, retextured and debugged by BAWV12
+- **Author:** BAWV12 (https://github.com/BAWV12/Concorde); original FGADDONS Concorde author unknown; 3D instruments based on https://github.com/godarklight/concorde
+- **Source:** https://github.com/BAWV12/Concorde (downloaded 2026-12-27: `Models/concorde.ac`, textures `Models/concorde.png`, `common.png`, `concorde-window.png`, `flaps.png`, `black.png`, `ramps.png`, `refmap.png`, `fx.png`, `Models/Liveries/AF.png`)
+- **License:** FlightGear/FGADDONS open aircraft model; the repository has no explicit license file, treated as GPL-2.0-or-later (FlightGear convention) for non-commercial fan use only. Credit: "FlightGear FGADDONS Concorde, retextured by BAWV12".
+- **Local copy:** `assets/models/concorde-fg/` (AC3D `.ac` + textures, Air France livery)
+- **Used in:** `OUTPUT/concorde-eclipse-seeker-remake.mp4` - all 3D Concorde shots rendered locally with OpenGL 3.3 (moderngl) in `runs/concorde-remake/gl/`; landing gear and cockpit interior hidden for in-flight shots; non-commercial fan edit.
+
+## Solar System Scope textures
+
+- **Source:** https://www.solarsystemscope.com/textures/ (`2k_earth_daymap.jpg`, `2k_earth_clouds.jpg`, `2k_moon.jpg`, `2k_stars_milky_way.jpg`)
+- **License:** CC BY 4.0 (Solar System Scope)
+- **Local copy:** `assets/textures/`
+- **Used in:** `OUTPUT/concorde-eclipse-seeker-remake.mp4` (analytic Earth/Moon spheres, stars, horizon/cloud/fog shaders, eclipse-path map, eclipse diagram spheres)
