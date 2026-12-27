@@ -74,3 +74,9 @@ Sources: Tokchart worldwide songs/audios (updated 26 Dec 2026), YouTube McLaren 
 - Holiday tracks still dominate worldwide (All I Want for Christmas Is You, Last Christmas, Mistletoe, Jingle Bell Rock, Christmas by Axby; trending audios include Night Changes - One Direction #8 rising, LOVE YA! - HYUKOH #10). Germany: Jenny (Instrumental) #1, Be My Lover #4, I'm with You #7.
 - McLaren edit niche on YouTube shows phonk/dark edits, "pyro - ZERTAL (slowed)" and "Song For Denise (TikTok Version)" in recent McLaren 720S / F1 edits.
 - Options proposed for the McLaren 720S edit: (1) akkiemi - truth yandere^^ (speed Up) [proven reference track / user preference], (2) pyro - ZERTAL (slowed) [used in current McLaren/F1 edits], (3) Song For Denise (TikTok Version) [featured in recent McLaren/car edits]. The user picked **akkiemi - truth yandere^^ (speed Up)**.
+
+## Update: 27 Dec 2026 (Concorde "Eclipse Seeker" edit)
+
+- User request: "mach ein edit von der concorde - eclipse seeker" and clarified the song as "on the floor x hardtekk".
+- Trend context (YouTube search and result metadata, 27 Dec 2026; OpenCode web search unavailable with HTTP 402): Concorde 1973 solar-eclipse-chase edits are paired with "ON THE FLOOR X HARDTEKK", mostly the super slowed version by floorage (upload https://www.youtube.com/watch?v=EyHJ4003WZQ, 157 s, 3.8M views, published 2026-04-07) and the original Conqr - "ON THE FLOOR HARDTEKK" (6.9M views, 2026 Radiant Studios / WMG). Reference edit: Fillo Musics - "Concorde chasing a solar eclipse X ON THE FLOOR x HARDTEKK" (https://www.youtube.com/watch?v=FatrDGU--K8, 324k views, published 2026-08-22), which builds a "people watching the eclipse / meanwhile Concorde in 1973" intro and loops Concorde/eclipse visuals at the drop.
+- No track poll was needed: the user named the song directly. Used the floorage super slowed version, excerpt 7.86-37.56 s (drop at 12.852 s, frame 386), as documented in `runs/concorde-edit/SOURCES.md`.
